@@ -68,7 +68,7 @@ public class MachineBlock extends Block implements EntityBlock {
                 ItemStack held = machine.removeItemNoUpdate(0);
                 machine.setChanged();
                 if (!held.isEmpty() && !player.addItem(held)) {
-                    player.drop(held, false);
+                    popResource(level, pos, held);
                 }
             } else {
                 player.openMenu(machine);

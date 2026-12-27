@@ -21,7 +21,7 @@ Positions dans les machines : L = ligne (1 à 3), C = colonne (1 à 9).
 - Distillateur : autel complet (6 blocs avec tapis) à 14 blocs ou moins. Ingrédients en L1C2 à L1C4, jarres vides en L3C1.
   Sorties en L1C8, L1C9, L2C8, L2C9 après 10 s. Essai : fumée fétide + cendre de bois = impureté puante.
   Autres : odeur de pureté + impureté = esprit de l'au-delà + goutte de chance ; souffle magique + racine de mandragore = esprits distillés ;
-  fumée fétide + pierre accordée = huile de vitriol + pierre fondue ; souffle magique + impureté = tormentum ;
+  fumée fétide seule = huile de vitriol ; fumée fétide + pierre accordée = pierre fondue ; souffle magique + impureté = tormentum ;
   odeur de pureté + glintweed + lapis = larme de la déesse ; diamant + vitriol = vapeur de diamant ;
   cœur de démon + vitriol = sang de démon ; impureté + cœur de démon = mal raffiné.
 - Rouet (planches de sorbier, bâtons, fer) : entrées en L1C2, L2C1, L2C3, L3C2 ; sortie en L2C2 après 5 s.
@@ -35,9 +35,6 @@ Positions dans les machines : L = ligne (1 à 3), C = colonne (1 à 9).
 - « Charbon ou cendre » : le four ne produit que de la cendre.
 - « Gold Nodule » remplacé par la pépite d'or ; « Wool » = laine blanche.
 - 1 charbon = 8 bûches. Textures empruntées à Minecraft.
-
-## Contradiction trouvée
-Fumée fétide + pierre accordée donne à la fois l'huile de vitriol (n°47) et la pierre fondue (n°49) : j'ai mis les deux en sortie.
 
 ## Pas encore fait
 - En survie : pierre accordée, poudre de diamant, brindille d'Ent, cœur de démon (créatif seulement).
