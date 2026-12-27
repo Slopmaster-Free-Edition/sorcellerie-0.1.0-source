@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "heart=false": {
+      "model": "sorcellerie:block/gold_glyph"
+    },
+    "heart=true": {
+      "model": "sorcellerie:block/gold_glyph_heart"
+    }
+  }
+}

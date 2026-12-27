@@ -1,0 +1,25 @@
+{
+  "textures": {
+    "particle": "sorcellerie:block/purple_glyph",
+    "t": "sorcellerie:block/purple_glyph"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0.25,
+        0
+      ],
+      "to": [
+        16,
+        0.25,
+        16
+      ],
+      "faces": {
+        "up": {
+          "texture": "#t"
+        }
+      }
+    }
+  ]
+}

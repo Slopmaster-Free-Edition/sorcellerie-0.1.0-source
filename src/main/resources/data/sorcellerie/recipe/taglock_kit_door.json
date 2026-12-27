@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "minecraft:string",
+    "#minecraft:wooden_doors"
+  ],
+  "result": {
+    "id": "sorcellerie:taglock_kit",
+    "count": 1
+  }
+}

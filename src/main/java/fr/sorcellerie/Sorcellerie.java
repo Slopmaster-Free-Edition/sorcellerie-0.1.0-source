@@ -145,6 +145,7 @@ public class Sorcellerie {
     public Sorcellerie(IEventBus modEventBus) {
         ModPlants.init();
         ModWood.init();
+        ModRituals.init();
         ModCreatures.init(modEventBus);
         ModMachines.init(modEventBus);
         NeoForge.EVENT_BUS.addListener(PlantDrops::onBlockDrops);

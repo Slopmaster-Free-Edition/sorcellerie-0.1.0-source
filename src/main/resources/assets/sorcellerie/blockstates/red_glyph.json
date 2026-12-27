@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "heart=false": {
+      "model": "sorcellerie:block/red_glyph"
+    },
+    "heart=true": {
+      "model": "sorcellerie:block/red_glyph_heart"
+    }
+  }
+}

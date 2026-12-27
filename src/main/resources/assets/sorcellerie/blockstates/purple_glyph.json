@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "heart=false": {
+      "model": "sorcellerie:block/purple_glyph"
+    },
+    "heart=true": {
+      "model": "sorcellerie:block/purple_glyph_heart"
+    }
+  }
+}

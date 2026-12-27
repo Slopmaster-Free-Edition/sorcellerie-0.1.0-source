@@ -1,4 +1,4 @@
-# Sorcellerie 0.6.0
+# Sorcellerie 0.7.1
 Jamais compilé par moi. Minecraft 26.3 / NeoForge.
 
 ## Comment tester
@@ -31,11 +31,24 @@ Positions dans les machines : L = ligne (1 à 3), C = colonne (1 à 9).
 
 ### 0.6.0
 - Four, distillateur, rouet : nouveaux écrans (tes images). Les positions « L/C » ci-dessus ne servent plus.
-  Distillateur : 2 emplacements d'ingrédients, jarre en argile cuite dans le slot du dessous.
-  La larme de la déesse (3 ingrédients) est impossible pour l'instant : à décider.
+  Distillateur : 3 emplacements d'ingrédients, jarre en argile cuite dans le slot du dessous.
 - Marmite (7 lingots de fer en forme de seau) : la poser sur feu, lave, magma ou feu de camp, autel à 14 blocs, clic droit avec un seau d'eau.
   Jeter les ingrédients UN PAR UN dans l'ordre : seau de lave, redstone, poudre lumineuse, quartz, pierre = pierre accordée.
   3 lingots d'or = calice. Récupérer à main vide ou avec une fiole. Mauvais ordre = cendres.
+
+### 0.7.0
+- Chaux vive : cuire de la calcite. Craie rituelle : cendre de bois + chaux vive (50 usages).
+- Dessiner : clic droit sur le dessus d'un bloc ; accroupi = glyphe du coeur (au centre).
+- Petit cercle : 3 glyphes au milieu de chaque côté, à 3 blocs du coeur (12). Moyen : 5 par côté à 5 blocs (20). Grand : 7 par côté à 7 blocs (28).
+- Jeter les objets dans le cercle puis clic droit à main vide sur le coeur.
+  Liaison : petit cercle blanc, kit de lien rempli + poupée.
+  Éclipse : petit cercle blanc + moyen cercle rouge, dépôt solaire + goutte de chance, autel à 3000.
+- Kit de lien (fiole + ficelle + papier ou porte) : clic droit sur une créature.
+- Marmite : craies violette, rouge et dorée.
+
+### 0.7.1
+- Distillateur : 3e emplacement à gauche. Larme de la déesse possible ; volonté concentrée = esprits distillés + verrue du Nether + kit de lien vide.
+- JEI (installer JEI pour 26.3) : recettes du four, du distillateur, du rouet et de la marmite (ordre de lancer de gauche à droite).
 
 ## Choix provisoires, à valider
 - Le distillateur exige un autel mais ne consomme pas encore de puissance.

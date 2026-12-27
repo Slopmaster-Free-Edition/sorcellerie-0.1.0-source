@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "sorcellerie:wood_ash",
+    "sorcellerie:quicklime"
+  ],
+  "result": {
+    "id": "sorcellerie:ritual_chalk",
+    "count": 1
+  }
+}

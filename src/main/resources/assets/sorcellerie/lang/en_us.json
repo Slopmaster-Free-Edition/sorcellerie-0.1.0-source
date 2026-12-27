@@ -101,5 +101,22 @@
   "block.sorcellerie.filtered_fume_funnel": "Filtered Fume Funnel",
   "block.sorcellerie.kettle": "Kettle",
   "message.sorcellerie.kettle.no_power": "The kettle has no altar power: everything turns to ash.",
-  "message.sorcellerie.kettle.fizzle": "Wrong order: everything turns to ash."
+  "message.sorcellerie.kettle.fizzle": "Wrong order: everything turns to ash.",
+  "item.sorcellerie.quicklime": "Quicklime",
+  "item.sorcellerie.solar_deposit": "Solar Deposit",
+  "item.sorcellerie.taglock_kit": "Taglock Kit",
+  "item.sorcellerie.bound_taglock_kit": "Bound Taglock Kit",
+  "item.sorcellerie.ritual_chalk": "Ritual Chalk",
+  "block.sorcellerie.white_glyph": "Glyph",
+  "item.sorcellerie.otherworld_chalk": "Otherworld Chalk",
+  "block.sorcellerie.purple_glyph": "Glyph",
+  "item.sorcellerie.nether_chalk": "Nether Chalk",
+  "block.sorcellerie.red_glyph": "Glyph",
+  "item.sorcellerie.infernal_chalk": "Infernal Chalk",
+  "block.sorcellerie.gold_glyph": "Glyph",
+  "item.sorcellerie.bound_to": "%s (bound to %s)",
+  "message.sorcellerie.rite.circle": "The chalk circles do not match.",
+  "message.sorcellerie.rite.power": "An altar with 3000 power is needed within 14 blocks.",
+  "message.sorcellerie.rite.unknown": "No rite matches these items.",
+  "message.sorcellerie.rite.success": "The rite succeeds."
 }

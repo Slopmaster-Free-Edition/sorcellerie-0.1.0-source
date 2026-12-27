@@ -122,7 +122,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
         }
         switch (block.kind) {
             case OVEN -> tickOven();
-            case DISTILLERY -> tickRecipes(MachineRecipes.DISTILLING, new int[] {1, 2},
+            case DISTILLERY -> tickRecipes(MachineRecipes.DISTILLING, new int[] {1, 2, 3},
                     new int[] {7, 8, 16, 17}, 200, true);
             case SPINNING_WHEEL -> tickRecipes(MachineRecipes.SPINNING, new int[] {1, 9, 11, 19},
                     new int[] {10}, 100, false);

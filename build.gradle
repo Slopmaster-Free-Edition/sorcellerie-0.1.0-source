@@ -182,3 +182,12 @@ idea {
         downloadJavadoc = true
     }
 }
+
+// JEI (optional in game): only its API is needed to compile.
+repositories {
+    maven { url = 'https://maven.blamejared.com/' }
+}
+dependencies {
+    compileOnly "mezz.jei:jei-26.3-common-api:31.+"
+    compileOnly "mezz.jei:jei-26.3-neoforge-api:31.+"
+}

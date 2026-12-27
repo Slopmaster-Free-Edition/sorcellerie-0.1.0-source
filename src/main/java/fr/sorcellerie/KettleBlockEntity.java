@@ -24,13 +24,19 @@ import net.minecraft.world.phys.AABB;
 
 /** Ingredients are thrown in one by one, in the exact order of the recipe. */
 public class KettleBlockEntity extends BlockEntity {
-    private record Recipe(List<String> steps, String result, int count) {}
+    record Recipe(List<String> steps, String result, int count) {}
 
-    private static final List<Recipe> RECIPES = List.of(
+    static final List<Recipe> RECIPES = List.of(
             new Recipe(List.of("minecraft:lava_bucket", "minecraft:redstone", "minecraft:glowstone_dust",
                     "minecraft:quartz", "minecraft:stone"), "sorcellerie:attuned_stone", 1),
             new Recipe(List.of("minecraft:gold_ingot", "minecraft:gold_ingot", "minecraft:gold_ingot"),
-                    "sorcellerie:chalice", 1));
+                    "sorcellerie:chalice", 1),
+            new Recipe(List.of("sorcellerie:ritual_chalk", "sorcellerie:jar_of_spirit_of_otherworld",
+                    "sorcellerie:mandrake_root"), "sorcellerie:otherworld_chalk", 1),
+            new Recipe(List.of("sorcellerie:ritual_chalk", "minecraft:nether_wart", "sorcellerie:jar_of_tear_of_the_goddess",
+                    "minecraft:blaze_powder"), "sorcellerie:nether_chalk", 1),
+            new Recipe(List.of("sorcellerie:nether_chalk", "sorcellerie:demon_heart", "sorcellerie:jar_of_focused_will",
+                    "minecraft:gold_ingot"), "sorcellerie:infernal_chalk", 1));
 
     private String thrown = "";
     private String result = "";

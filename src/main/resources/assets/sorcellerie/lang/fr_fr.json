@@ -101,5 +101,22 @@
   "block.sorcellerie.filtered_fume_funnel": "Entonnoir à fumée filtré",
   "block.sorcellerie.kettle": "Marmite",
   "message.sorcellerie.kettle.no_power": "La marmite n’a pas de puissance d’autel : tout est réduit en cendre.",
-  "message.sorcellerie.kettle.fizzle": "Mauvais ordre : tout est réduit en cendre."
+  "message.sorcellerie.kettle.fizzle": "Mauvais ordre : tout est réduit en cendre.",
+  "item.sorcellerie.quicklime": "Chaux vive",
+  "item.sorcellerie.solar_deposit": "Dépôt solaire",
+  "item.sorcellerie.taglock_kit": "Kit de lien",
+  "item.sorcellerie.bound_taglock_kit": "Kit de lien rempli",
+  "item.sorcellerie.ritual_chalk": "Craie rituelle",
+  "block.sorcellerie.white_glyph": "Glyphe",
+  "item.sorcellerie.otherworld_chalk": "Craie de l’au-delà",
+  "block.sorcellerie.purple_glyph": "Glyphe",
+  "item.sorcellerie.nether_chalk": "Craie du Nether",
+  "block.sorcellerie.red_glyph": "Glyphe",
+  "item.sorcellerie.infernal_chalk": "Craie infernale",
+  "block.sorcellerie.gold_glyph": "Glyphe",
+  "item.sorcellerie.bound_to": "%s (lié à %s)",
+  "message.sorcellerie.rite.circle": "Les cercles de craie ne correspondent pas.",
+  "message.sorcellerie.rite.power": "Il faut un autel à 3000 de puissance, à 14 blocs.",
+  "message.sorcellerie.rite.unknown": "Aucun rituel ne correspond à ces objets.",
+  "message.sorcellerie.rite.success": "Le rituel a réussi."
 }
