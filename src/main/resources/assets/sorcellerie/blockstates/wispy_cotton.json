@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "sorcellerie:block/wispy_cotton_0"
+    },
+    "age=1": {
+      "model": "sorcellerie:block/wispy_cotton_1"
+    },
+    "age=2": {
+      "model": "sorcellerie:block/wispy_cotton_2"
+    },
+    "age=3": {
+      "model": "sorcellerie:block/wispy_cotton_3"
+    },
+    "age=4": {
+      "model": "sorcellerie:block/wispy_cotton_4"
+    },
+    "age=5": {
+      "model": "sorcellerie:block/wispy_cotton_5"
+    },
+    "age=6": {
+      "model": "sorcellerie:block/wispy_cotton_6"
+    },
+    "age=7": {
+      "model": "sorcellerie:block/wispy_cotton_7"
+    }
+  }
+}

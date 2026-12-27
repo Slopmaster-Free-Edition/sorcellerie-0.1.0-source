@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "sorcellerie:block/water_artichoke_0"
+    },
+    "age=1": {
+      "model": "sorcellerie:block/water_artichoke_1"
+    },
+    "age=2": {
+      "model": "sorcellerie:block/water_artichoke_2"
+    },
+    "age=3": {
+      "model": "sorcellerie:block/water_artichoke_3"
+    },
+    "age=4": {
+      "model": "sorcellerie:block/water_artichoke_4"
+    },
+    "age=5": {
+      "model": "sorcellerie:block/water_artichoke_5"
+    },
+    "age=6": {
+      "model": "sorcellerie:block/water_artichoke_6"
+    },
+    "age=7": {
+      "model": "sorcellerie:block/water_artichoke_7"
+    }
+  }
+}

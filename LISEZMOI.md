@@ -1,4 +1,4 @@
-# Sorcellerie 0.1.0 : chapitre 2 (Autel)
+# Sorcellerie 0.2.0 : chapitre 2 et début du chapitre 3
 Cible : Minecraft 26.3, NeoForge 26.3.0.119, Java 25.
 **Jamais compilé ni testé en jeu** (seulement la syntaxe Java et la validité des JSON).
 
@@ -28,8 +28,19 @@ Cible : Minecraft 26.3, NeoForge 26.3.0.119, Java 25.
 - En survie : sorbier (bûche), calice (marmite) et cœur de démon (démons) pas encore obtenables.
 - Chapitres 3 à 12.
 
-## Contradictions relevées dans le cahier des charges
-1. Poupée : §7 dit « Poppet Frame + Spanish Moss », n°108 dit « Poppet Frame + Wool + String ».
-2. Ember Moss : §3 dit qu'elle se propage naturellement, n°17 qu'elle vient d'une mutation de Spanish Moss.
-3. « Brew of Wolfsbane » (n°10, n°72) contre « Brew of Wolf Aconite » (n°191).
-4. Mutandis et Mutandis Extremis n'ont aucune fiche, et les ingrédients du Mutandis diffèrent (n°2 cite la Belladone, n°35 Wood Ash + Mandrake Root).
+## Nouveau en 0.2.0 (à tester ; jamais compilé par moi)
+- 7 cultures : belladone, mandragore, artichaut d’eau, perce-neige, aconit, absinthe, coton vaporeux. Elles comptent dans la puissance de l’autel (20 max par type, 4 points).
+- Mutandis : sur du blé planté, le transforme en culture du mod ; ailleurs, agit comme la poudre d’os.
+- Herbes hautes : graines de mandragore, et de belladone si cassées à la houe (chance 5 %).
+
+Valeurs non précisées, choisies par moi : chance 5 %, 1 produit et 1 à 3 graines par récolte, mutation au hasard parmi les cultures pouvant vivre à cet endroit, 1 Mutandis par fabrication.
+
+## Manque encore au chapitre 3
+- Mob mandragore (récolte de jour), Spanish Moss, Ember Moss, Glintweed, Critter Snare, arbres sorbier, aulne et aubépine.
+- La Cendre de bois vient du four de sorcière (chapitre 4) : en créatif pour l’instant.
+
+## Tes précisions (à appliquer)
+1. Poupée : suivre la fiche n°108.
+2. Ember Moss : obtenue d’abord par Mutandis, puis se propage une fois plantée.
+3. Brew of Wolfsbane : dégâts accrus aux chiens, loups et loups-garous. Brew of Wolf Aconite : transforme en loup-garou.
+4. Mutandis : belladone, cendre de bois, racine de mandragore, œuf.

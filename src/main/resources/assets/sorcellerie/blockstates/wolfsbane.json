@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "age=0": {
+      "model": "sorcellerie:block/wolfsbane_0"
+    },
+    "age=1": {
+      "model": "sorcellerie:block/wolfsbane_1"
+    },
+    "age=2": {
+      "model": "sorcellerie:block/wolfsbane_2"
+    },
+    "age=3": {
+      "model": "sorcellerie:block/wolfsbane_3"
+    },
+    "age=4": {
+      "model": "sorcellerie:block/wolfsbane_4"
+    },
+    "age=5": {
+      "model": "sorcellerie:block/wolfsbane_5"
+    },
+    "age=6": {
+      "model": "sorcellerie:block/wolfsbane_6"
+    },
+    "age=7": {
+      "model": "sorcellerie:block/wolfsbane_7"
+    }
+  }
+}

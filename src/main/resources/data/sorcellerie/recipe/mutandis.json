@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "sorcellerie:belladonna_flower",
+    "sorcellerie:wood_ash",
+    "sorcellerie:mandrake_root",
+    "#minecraft:eggs"
+  ],
+  "result": {
+    "id": "sorcellerie:mutandis",
+    "count": 1
+  }
+}
