@@ -1,0 +1,12 @@
+{
+  "block.sorcellerie.altar": "Altar",
+  "block.sorcellerie.chalice": "Chalice",
+  "block.sorcellerie.filled_chalice": "Filled Chalice",
+  "block.sorcellerie.candelabra": "Candelabra",
+  "block.sorcellerie.demon_heart": "Demon Heart",
+  "block.sorcellerie.rowan_log": "Rowan Log",
+  "message.sorcellerie.altar.incomplete": "The altar needs exactly 6 Altar blocks in a 2x3 rectangle.",
+  "message.sorcellerie.altar.no_carpet": "All 6 altar blocks need a carpet.",
+  "message.sorcellerie.altar.power": "Altar Power: %s (nature %s + bonus %s) x %s",
+  "itemGroup.sorcellerie": "Witchcraft"
+}

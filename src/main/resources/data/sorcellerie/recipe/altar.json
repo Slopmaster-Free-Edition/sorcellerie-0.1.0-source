@@ -1,0 +1,41 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    [
+      "minecraft:stone",
+      "minecraft:stone_bricks",
+      "minecraft:bricks"
+    ],
+    [
+      "minecraft:stone",
+      "minecraft:stone_bricks",
+      "minecraft:bricks"
+    ],
+    [
+      "minecraft:stone",
+      "minecraft:stone_bricks",
+      "minecraft:bricks"
+    ],
+    [
+      "minecraft:stone",
+      "minecraft:stone_bricks",
+      "minecraft:bricks"
+    ],
+    [
+      "minecraft:stone",
+      "minecraft:stone_bricks",
+      "minecraft:bricks"
+    ],
+    [
+      "minecraft:stone",
+      "minecraft:stone_bricks",
+      "minecraft:bricks"
+    ],
+    "minecraft:redstone",
+    "sorcellerie:rowan_log"
+  ],
+  "result": {
+    "id": "sorcellerie:altar",
+    "count": 1
+  }
+}

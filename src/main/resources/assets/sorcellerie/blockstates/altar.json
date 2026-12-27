@@ -1,0 +1,55 @@
+{
+  "variants": {
+    "carpet=0": {
+      "model": "sorcellerie:block/altar"
+    },
+    "carpet=1": {
+      "model": "sorcellerie:block/altar_white"
+    },
+    "carpet=2": {
+      "model": "sorcellerie:block/altar_orange"
+    },
+    "carpet=3": {
+      "model": "sorcellerie:block/altar_magenta"
+    },
+    "carpet=4": {
+      "model": "sorcellerie:block/altar_light_blue"
+    },
+    "carpet=5": {
+      "model": "sorcellerie:block/altar_yellow"
+    },
+    "carpet=6": {
+      "model": "sorcellerie:block/altar_lime"
+    },
+    "carpet=7": {
+      "model": "sorcellerie:block/altar_pink"
+    },
+    "carpet=8": {
+      "model": "sorcellerie:block/altar_gray"
+    },
+    "carpet=9": {
+      "model": "sorcellerie:block/altar_light_gray"
+    },
+    "carpet=10": {
+      "model": "sorcellerie:block/altar_cyan"
+    },
+    "carpet=11": {
+      "model": "sorcellerie:block/altar_purple"
+    },
+    "carpet=12": {
+      "model": "sorcellerie:block/altar_blue"
+    },
+    "carpet=13": {
+      "model": "sorcellerie:block/altar_brown"
+    },
+    "carpet=14": {
+      "model": "sorcellerie:block/altar_green"
+    },
+    "carpet=15": {
+      "model": "sorcellerie:block/altar_red"
+    },
+    "carpet=16": {
+      "model": "sorcellerie:block/altar_black"
+    }
+  }
+}

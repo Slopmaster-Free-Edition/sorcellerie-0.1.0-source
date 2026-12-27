@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#minecraft:candles",
+    "#minecraft:candles",
+    "#minecraft:candles",
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "sorcellerie:candelabra",
+    "count": 1
+  }
+}

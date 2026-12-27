@@ -1,0 +1,12 @@
+{
+  "block.sorcellerie.altar": "Autel",
+  "block.sorcellerie.chalice": "Calice",
+  "block.sorcellerie.filled_chalice": "Calice rempli",
+  "block.sorcellerie.candelabra": "Candélabre",
+  "block.sorcellerie.demon_heart": "Cœur de démon",
+  "block.sorcellerie.rowan_log": "Bûche de sorbier",
+  "message.sorcellerie.altar.incomplete": "L’autel demande exactement 6 blocs d’autel en rectangle de 2x3.",
+  "message.sorcellerie.altar.no_carpet": "Les 6 blocs d’autel doivent porter un tapis.",
+  "message.sorcellerie.altar.power": "Puissance de l’autel : %s (nature %s + bonus %s) x %s",
+  "itemGroup.sorcellerie": "Sorcellerie"
+}
