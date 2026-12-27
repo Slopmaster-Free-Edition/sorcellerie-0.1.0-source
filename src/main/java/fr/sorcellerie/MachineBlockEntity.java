@@ -7,6 +7,8 @@ import java.util.Map;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -27,10 +29,10 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
     private static final int SIZE = 27;
     private NonNullList<ItemStack> items = NonNullList.withSize(SIZE, ItemStack.EMPTY);
     private int progress;
-    private int fuelLeft;
-    private boolean powered;
-    private int powerTimer;
-    private boolean missingAltar;
+    private int litTime;
+    private int litDuration;
+    private boolean altarBoost;
+    private int altarTimer;
 
     /** Sent to the open screen. */
     private final ContainerData data = new ContainerData() {
@@ -40,10 +42,10 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
                 return progress;
             }
             if (index == 1) {
-                return getBlockState().getBlock() instanceof MachineBlock block
-                        && block.kind == MachineBlock.Kind.SPINNING_WHEEL ? 100 : 200;
+                return duration();
             }
-            return missingAltar ? 1 : 0;
+            // Flame: remaining burn time on a scale of 1000.
+            return litDuration == 0 ? 0 : (int) (litTime * 1000L / litDuration);
         }
 
         @Override
@@ -56,13 +58,26 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
         }
     };
 
+    private int duration() {
+        if (getBlockState().getBlock() instanceof MachineBlock block) {
+            if (block.kind == MachineBlock.Kind.SPINNING_WHEEL) {
+                return 100;
+            }
+            // A nearby altar doubles the speed of the distillery.
+            if (block.kind == MachineBlock.Kind.DISTILLERY && altarBoost) {
+                return 100;
+            }
+        }
+        return 200;
+    }
+
     static boolean accepts(MachineBlock.Kind kind, int slot, ItemStack stack) {
         if (kind == MachineBlock.Kind.OVEN) {
             if (slot == 0) {
                 return stack.is(ItemTags.LOGS) || stack.is(ItemTags.SAPLINGS);
             }
             if (slot == 18) {
-                return id(stack).equals("minecraft:coal") || id(stack).equals("minecraft:charcoal");
+                return stack.has(DataComponents.COOKING_FUEL);
             }
             return id(stack).equals("sorcellerie:clay_jar");
         }
@@ -104,7 +119,8 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
         super.saveAdditional(output);
         ContainerHelper.saveAllItems(output, items);
         output.putInt("progress", progress);
-        output.putInt("fuel", fuelLeft);
+        output.putInt("lit_time", litTime);
+        output.putInt("lit_duration", litDuration);
     }
 
     @Override
@@ -113,7 +129,8 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
         items = NonNullList.withSize(SIZE, ItemStack.EMPTY);
         ContainerHelper.loadAllItems(input, items);
         progress = input.getIntOr("progress", 0);
-        fuelLeft = input.getIntOr("fuel", 0);
+        litTime = input.getIntOr("lit_time", 0);
+        litDuration = input.getIntOr("lit_duration", 0);
     }
 
     void tick() {
@@ -123,43 +140,41 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
         switch (block.kind) {
             case OVEN -> tickOven();
             case DISTILLERY -> tickRecipes(MachineRecipes.DISTILLING, new int[] {1, 2, 3},
-                    new int[] {7, 8, 16, 17}, 200, true);
+                    new int[] {7, 8, 16, 17}, true);
             case SPINNING_WHEEL -> tickRecipes(MachineRecipes.SPINNING, new int[] {1, 9, 11, 19},
-                    new int[] {10}, 100, false);
+                    new int[] {10}, false);
             default -> { }
         }
     }
 
-    /** Input 0, fuel 18, jars 26, ash 13, fume 16. */
+    /** Input 0, fuel 18, jars 26, ash 13, fume 16. Fuel burns like in a furnace. */
     private void tickOven() {
-        ItemStack input = items.get(0);
-        if (!(input.is(ItemTags.LOGS) || input.is(ItemTags.SAPLINGS))) {
-            progress = 0;
+        if (!(level instanceof ServerLevel server)) {
             return;
         }
-        String wood = id(input);
+        if (litTime > 0) {
+            litTime--;
+        }
+        ItemStack input = items.get(0);
         String tree = null;
         for (String name : new String[] {"rowan", "alder", "hawthorn"}) {
-            if (wood.startsWith("sorcellerie:" + name)) {
+            if (id(input).startsWith("sorcellerie:" + name)) {
                 tree = name;
             }
         }
         String ash = "sorcellerie:" + (tree == null ? "wood_ash" : tree + "_wood_ash");
-        String fuel = id(items.get(18));
-        boolean hasFuel = fuelLeft > 0 || fuel.equals("minecraft:coal") || fuel.equals("minecraft:charcoal");
-        if (!hasFuel || !fits(13, ash)) {
+        if (!(input.is(ItemTags.LOGS) || input.is(ItemTags.SAPLINGS)) || !fits(13, ash)) {
             progress = 0;
+            return;
+        }
+        if (litTime == 0 && !light(server)) {
+            progress = Math.max(0, progress - 2);
             return;
         }
         if (++progress < 200) {
             return;
         }
         progress = 0;
-        if (fuelLeft == 0) {
-            items.get(18).shrink(1);
-            fuelLeft = 8;
-        }
-        fuelLeft--;
         input.shrink(1);
         insert(13, ash);
         if (tree != null) {
@@ -172,6 +187,27 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
             }
         }
         setChanged();
+    }
+
+    /** Burns one fuel item. */
+    private boolean light(ServerLevel server) {
+        ItemStack fuel = items.get(18);
+        if (fuel.isEmpty()) {
+            return false;
+        }
+        int ticks = FuelProbe.burnTicks(server, worldPosition, fuel);
+        if (ticks <= 0) {
+            return false;
+        }
+        litTime = ticks;
+        litDuration = ticks;
+        boolean lava = id(fuel).equals("minecraft:lava_bucket");
+        fuel.shrink(1);
+        if (lava) {
+            items.set(18, new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse("minecraft:bucket"))));
+        }
+        setChanged();
+        return true;
     }
 
     private float captureChance() {
@@ -194,21 +230,19 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
 
     /** The distillery jar slot is 18. */
     private void tickRecipes(List<MachineRecipes.Recipe> recipes, int[] inputs, int[] outputs,
-            int duration, boolean distillery) {
+            boolean distillery) {
         MachineRecipes.Recipe recipe = find(recipes, inputs);
         if (recipe == null) {
             progress = 0;
-            missingAltar = false;
             return;
         }
         if (distillery) {
-            if (powerTimer-- <= 0) {
-                powerTimer = 40;
-                powered = altarNear(level, worldPosition);
+            if (altarTimer-- <= 0) {
+                altarTimer = 40;
+                altarBoost = altarNear(level, worldPosition);
             }
-            missingAltar = !powered;
             long jars = recipe.outputs().stream().filter(o -> o.startsWith("sorcellerie:jar_of_")).count();
-            if (!powered || jars > 0 && (!id(items.get(18)).equals("sorcellerie:clay_jar")
+            if (jars > 0 && (!id(items.get(18)).equals("sorcellerie:clay_jar")
                     || items.get(18).getCount() < jars)) {
                 progress = 0;
                 return;
@@ -228,14 +262,14 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
             progress = 0;
             return;
         }
-        if (++progress < duration) {
+        if (++progress < duration()) {
             return;
         }
         progress = 0;
         for (Map.Entry<String, Integer> need : recipe.inputs().entrySet()) {
             int left = need.getValue();
             for (int slot : inputs) {
-                if (left > 0 && id(items.get(slot)).equals(need.getKey())) {
+                if (left > 0 && key(items.get(slot)).equals(need.getKey())) {
                     int taken = Math.min(left, items.get(slot).getCount());
                     items.get(slot).shrink(taken);
                     left -= taken;
@@ -255,7 +289,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
         Map<String, Integer> present = new java.util.HashMap<>();
         for (int slot : inputs) {
             if (!items.get(slot).isEmpty()) {
-                present.merge(id(items.get(slot)), items.get(slot).getCount(), Integer::sum);
+                present.merge(key(items.get(slot)), items.get(slot).getCount(), Integer::sum);
             }
         }
         for (MachineRecipes.Recipe recipe : recipes) {
@@ -292,6 +326,13 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
         } else {
             items.get(slot).grow(1);
         }
+    }
+
+    /** Ingredient name: a taglock filled on a player has its own name. */
+    private static String key(ItemStack stack) {
+        String id = id(stack);
+        return id.equals("sorcellerie:bound_taglock_kit") && TaglockItem.read(stack, "player").equals("true")
+                ? "sorcellerie:player_taglock" : id;
     }
 
     private static String id(ItemStack stack) {

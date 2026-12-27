@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/fence_inventory",
   "textures": {
-    "texture": "minecraft:block/birch_planks"
+    "texture": "sorcellerie:block/hawthorn_planks"
   }
 }

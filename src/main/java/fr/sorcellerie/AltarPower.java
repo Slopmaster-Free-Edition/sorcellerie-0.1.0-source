@@ -40,8 +40,7 @@ public final class AltarPower {
                 "peony", "pitcher_plant"}) {
             group(flower, 20, 4, flower);
         }
-        for (String crop : new String[] {"belladonna", "mandrake", "water_artichoke", "snowbell", "wolfsbane",
-                "wormwood", "wispy_cotton"}) {
+        for (String crop : new String[] {"belladonna", "mandrake", "water_artichoke", "snowbell"}) {
             SOURCES.put(Sorcellerie.MODID + ":" + crop, new Source(crop, 20, 4));
         }
         group("vines", 50, 2, "vine");

@@ -28,8 +28,11 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
         int duration = Math.max(1, menu.duration());
         switch (menu.kind) {
             case OVEN -> {
+                if (menu.flame() > 0) {
+                    int height = Math.min(14, menu.flame() * 14 / 1000 + 1);
+                    part(graphics, 56, 50 - height, 176, 14 - height, 14, height);
+                }
                 if (progress > 0) {
-                    part(graphics, 56, 36, 176, 0, 14, 14);
                     part(graphics, 80, 21, 176, 14, progress * 23 / duration, 17);
                 }
             }
@@ -38,9 +41,6 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
                     part(graphics, 68, 17, 176, 31, progress * 37 / duration, 31);
                     int bubbles = progress % 27 + 1;
                     part(graphics, 34, 49 - bubbles, 186, 28 - bubbles, 10, bubbles);
-                }
-                if (menu.missingAltar()) {
-                    part(graphics, 80, 54, 197, 0, 9, 9);
                 }
             }
             default -> {

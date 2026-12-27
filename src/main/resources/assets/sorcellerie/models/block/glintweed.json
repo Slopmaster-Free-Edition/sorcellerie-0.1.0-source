@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "minecraft:block/glow_lichen"
+    "cross": "sorcellerie:block/glintweed"
   }
 }

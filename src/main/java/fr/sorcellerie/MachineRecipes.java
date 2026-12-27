@@ -7,7 +7,7 @@ final class MachineRecipes {
     record Recipe(Map<String, Integer> inputs, List<String> outputs) {}
 
     static final List<Recipe> DISTILLING = List.of(
-            new Recipe(Map.of("sorcellerie:jar_of_distilled_spirits", 1, "minecraft:nether_wart", 1, "sorcellerie:taglock_kit", 1),
+            new Recipe(Map.of("sorcellerie:jar_of_distilled_spirits", 1, "minecraft:nether_wart", 1, "sorcellerie:player_taglock", 1),
                     List.of("sorcellerie:jar_of_focused_will")),
             new Recipe(Map.of("sorcellerie:jar_of_foul_fume", 1, "sorcellerie:wood_ash", 1),
                     List.of("sorcellerie:jar_of_reeking_impurity")),

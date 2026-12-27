@@ -93,8 +93,9 @@ public class MachineMenu extends AbstractContainerMenu {
         return data.get(1);
     }
 
-    boolean missingAltar() {
-        return data.get(2) != 0;
+    /** Remaining fuel, 0 to 1000. */
+    int flame() {
+        return data.get(2);
     }
 
     @Override

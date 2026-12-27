@@ -178,7 +178,6 @@ public class KettleBlockEntity extends BlockEntity {
     private boolean heated() {
         String below = BuiltInRegistries.BLOCK.getKey(level.getBlockState(worldPosition.below()).getBlock()).toString();
         return below.equals("minecraft:fire") || below.equals("minecraft:soul_fire") || below.equals("minecraft:lava")
-                || below.equals("minecraft:magma_block") || below.equals("minecraft:campfire")
-                || below.equals("minecraft:soul_campfire");
+                || below.equals("minecraft:magma_block");
     }
 }

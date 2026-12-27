@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "minecraft:block/gold_block",
-    "t": "minecraft:block/gold_block",
-    "w": "minecraft:block/redstone_block",
-    "c": "minecraft:block/white_wool"
+    "particle": "sorcellerie:block/altar_gold",
+    "t": "sorcellerie:block/altar_gold",
+    "w": "sorcellerie:block/red_liquid",
+    "c": "sorcellerie:block/cloth_white"
   },
   "elements": [
     {

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:block/cross",
   "textures": {
-    "cross": "minecraft:block/spruce_sapling"
+    "cross": "sorcellerie:block/alder_sapling"
   }
 }

@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/outer_stairs",
   "textures": {
-    "bottom": "minecraft:block/birch_planks",
-    "top": "minecraft:block/birch_planks",
-    "side": "minecraft:block/birch_planks"
+    "bottom": "sorcellerie:block/hawthorn_planks",
+    "top": "sorcellerie:block/hawthorn_planks",
+    "side": "sorcellerie:block/hawthorn_planks"
   }
 }

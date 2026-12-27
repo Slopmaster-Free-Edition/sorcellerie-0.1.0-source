@@ -1,10 +1,10 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "minecraft:block/nether_wart_block",
-    "t": "minecraft:block/nether_wart_block",
-    "w": "minecraft:block/redstone_block",
-    "c": "minecraft:block/white_wool"
+    "particle": "sorcellerie:block/demon_flesh",
+    "t": "sorcellerie:block/demon_flesh",
+    "w": "sorcellerie:block/red_liquid",
+    "c": "sorcellerie:block/cloth_white"
   },
   "elements": [
     {

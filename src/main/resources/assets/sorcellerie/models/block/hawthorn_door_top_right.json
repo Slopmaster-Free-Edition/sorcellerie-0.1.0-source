@@ -1,7 +1,7 @@
 {
   "parent": "minecraft:block/door_top_right",
   "textures": {
-    "bottom": "minecraft:block/birch_door_bottom",
-    "top": "minecraft:block/birch_door_top"
+    "bottom": "sorcellerie:block/hawthorn_door_bottom",
+    "top": "sorcellerie:block/hawthorn_door_top"
   }
 }

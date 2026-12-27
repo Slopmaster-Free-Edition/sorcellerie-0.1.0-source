@@ -1,62 +1,51 @@
-# Sorcellerie 0.7.1
-Jamais compilé par moi. Minecraft 26.3 / NeoForge.
+# Sorcellerie 0.8.0
 
-## Comment tester
-Les objets sont dans l'onglet créatif « Sorcellerie ». Pour les butins (mandragore, cisailles, herbes, piège),
-passer en survie (`/gamemode survival`) : casser un bloc en créatif ne déclenche rien. Hors mode paisible.
+Minecraft 26.3, NeoForge. JEI facultatif.
+Pas encore compilée : ton dépôt est en 0.6.1, cette version contient aussi toutes les 0.7.
 
-Positions dans les machines : L = ligne (1 à 3), C = colonne (1 à 9).
+## Mes questions
+1. **Entonnoir filtré :** un seul doit-il donner 100 % ? (Aujourd'hui : il en faut deux, comme au chapitre 4.)
+2. **Soft Clay (n°57) :** combien de Soft Clay pour une jarre en argile molle ? (Recette absente.)
+3. **Goutte de chance au four (§4) :** quand le four doit-il en produire ?
+4. **Raté à la marmite (« useless Ash ») :** cendre de bois normale (actuel) ou nouvelle cendre inutile ?
+5. **Taglock de joueur en solo :** le clic sur un lit doit-il te prendre comme cible ?
+6. **Wispy Cotton :** recette provisoire en survie, ou attendre le monde des esprits ?
+7. **Brindille d'Ent, cœur de démon, poudre de diamant, dépôt solaire :** recettes provisoires, ou attendre les créatures ?
+8. **Chaux vive :** la calcite comme « calcaire » te convient ?
+9. **Cercles :** glyphes alignés au milieu de chaque côté, cela te convient ?
 
-### 0.4.0
-- Boiseries : fabriquer escaliers, dalles, barrières, portillons, portes avec des planches de sorbier, aulne, aubépine ; les poser, les casser.
-- Mandragore : planter les graines sur terre labourée, poudre d'os jusqu'à maturité, casser DE JOUR en survie. Créature, cri, nausée, lenteur, cécité.
-- Critter Snare : Mutandis sur une pousse vanilla (1 chance sur 4). `/summon frog` ou `/summon bat` sur le piège, puis le casser en survie.
+## Mes demandes
+- Faire Commit puis Push, et m'écrire « vérifie » pour que je lise la compilation.
+- M'envoyer une capture de ce qui est laid ou décalé (textures, écrans).
 
-### 0.5.0
-- Grassper : Mutandis sur une herbe courte. Clic droit avec un objet pour le poser, à main vide pour le reprendre (l'objet n'est pas affiché).
-- Jarre : 3 boules d'argile = jarre molle, cuite au four vanilla = jarre en argile.
-- Four de sorcière (8 barreaux de fer autour d'un four) : bûche ou pousse en L1C1, charbon en L3C1, jarres en L3C9.
-  Après 10 s : cendre en L2C5, fumée en L2C8. Sorbier = fumée fétide, aulne = souffle magique, aubépine = odeur de pureté.
-  Fumée : 25 % seul, 50 % avec 1 entonnoir, 80 % avec 2, 100 % avec 2 filtrés (collés sur les côtés ou le dessus).
-- Distillateur : autel complet (6 blocs avec tapis) à 14 blocs ou moins. Ingrédients en L1C2 à L1C4, jarres vides en L3C1.
-  Sorties en L1C8, L1C9, L2C8, L2C9 après 10 s. Essai : fumée fétide + cendre de bois = impureté puante.
-  Autres : odeur de pureté + impureté = esprit de l'au-delà + goutte de chance ; souffle magique + racine de mandragore = esprits distillés ;
-  fumée fétide seule = huile de vitriol ; fumée fétide + pierre accordée = pierre fondue ; souffle magique + impureté = tormentum ;
-  odeur de pureté + glintweed + lapis = larme de la déesse ; diamant + vitriol = vapeur de diamant ;
-  cœur de démon + vitriol = sang de démon ; impureté + cœur de démon = mal raffiné.
-- Rouet (planches de sorbier, bâtons, fer) : entrées en L1C2, L2C1, L2C3, L3C2 ; sortie en L2C2 après 5 s.
-  3 spanish moss + brindille d'Ent = armature ; armature + laine blanche + ficelle = poupée ;
-  pépite d'or + ficelle = fil d'or ; 3 ficelles + fil d'or = tissu imprégné ; 4 cotons vaporeux = fil d'attrape-rêves.
-- Vérifier aussi : fermer puis rouvrir le monde, le contenu des machines doit rester ; casser une machine doit lâcher son contenu.
+## Tests à faire
+Objets dans l'onglet créatif « Sorcellerie ». Butins et cassage : en survie, hors mode paisible.
 
-### 0.6.0
-- Four, distillateur, rouet : nouveaux écrans (tes images). Les positions « L/C » ci-dessus ne servent plus.
-  Distillateur : 3 emplacements d'ingrédients, jarre en argile cuite dans le slot du dessous.
-- Marmite (7 lingots de fer en forme de seau) : la poser sur feu, lave, magma ou feu de camp, autel à 14 blocs, clic droit avec un seau d'eau.
-  Jeter les ingrédients UN PAR UN dans l'ordre : seau de lave, redstone, poudre lumineuse, quartz, pierre = pierre accordée.
-  3 lingots d'or = calice. Récupérer à main vide ou avec une fiole. Mauvais ordre = cendres.
+### Nouveau en 0.8
+- **Textures :** toutes dessinées pour le mod. Regarder l'onglet créatif, poser des blocs, faire pousser une culture.
+- **Four :** mettre du charbon, des planches, un bâton puis un seau de lave comme combustible. Il ne sort que de la cendre.
+  La flamme doit baisser, et le seau vide rester. 1 charbon brûle 8 bûches.
+- **Distillateur sans autel :** fumée fétide + cendre de bois + 1 jarre vide. Résultat en 10 s, rien à côté n'est requis.
+- **Distillateur avec autel** (6 blocs avec tapis à 14 blocs ou moins) : la même recette prend 5 s (attendre 2 s après avoir posé l'autel).
 
-### 0.7.0
-- Chaux vive : cuire de la calcite. Craie rituelle : cendre de bois + chaux vive (50 usages).
-- Dessiner : clic droit sur le dessus d'un bloc ; accroupi = glyphe du coeur (au centre).
-- Petit cercle : 3 glyphes au milieu de chaque côté, à 3 blocs du coeur (12). Moyen : 5 par côté à 5 blocs (20). Grand : 7 par côté à 7 blocs (28).
-- Jeter les objets dans le cercle puis clic droit à main vide sur le coeur.
-  Liaison : petit cercle blanc, kit de lien rempli + poupée.
-  Éclipse : petit cercle blanc + moyen cercle rouge, dépôt solaire + goutte de chance, autel à 3000.
-- Kit de lien (fiole + ficelle + papier ou porte) : clic droit sur une créature.
-- Marmite : craies violette, rouge et dorée.
-
-### 0.7.1
-- Distillateur : 3e emplacement à gauche. Larme de la déesse possible ; volonté concentrée = esprits distillés + verrue du Nether + kit de lien vide.
-- JEI (installer JEI pour 26.3) : recettes du four, du distillateur, du rouet et de la marmite (ordre de lancer de gauche à droite).
-
-## Choix provisoires, à valider
-- Le distillateur exige un autel mais ne consomme pas encore de puissance.
-- « Charbon ou cendre » : le four ne produit que de la cendre.
-- « Gold Nodule » remplacé par la pépite d'or ; « Wool » = laine blanche.
-- 1 charbon = 8 bûches. Textures empruntées à Minecraft.
+### 0.7 (jamais compilée)
+- **3e emplacement :** odeur de pureté + glintweed + lapis-lazuli = larme de la déesse.
+- **JEI :** touche R ou U sur une jarre. Recettes du four, distillateur, rouet et marmite.
+- **Craies :** calcite cuite = chaux vive ; chaux vive + cendre de bois = craie rituelle (50 usages).
+  Clic droit sur de la pierre ou de la terre ; accroupi = glyphe du cœur.
+- **Cercles :** petit = à 3 blocs du cœur, 3 glyphes au milieu de chaque côté. Moyen = à 5 blocs, 5 par côté. Grand = à 7 blocs, 7 par côté.
+- **Liaison :** petit cercle blanc. Jeter dedans un kit de lien rempli (clic droit sur une créature) et une poupée, puis main vide sur le cœur.
+- **Éclipse :** petit cercle blanc + moyen rouge, autel à 3000 de puissance, dépôt solaire + goutte de chance.
+- **Volonté concentrée :** esprits distillés + verrue du Nether + taglock de joueur. En solo :
+  `/give @s sorcellerie:bound_taglock_kit[custom_data={player:"true"}]`
+- **Autel :** aconit, absinthe et coton ne comptent plus. **Marmite :** les feux de camp ne chauffent plus.
 
 ## Pas encore fait
-- En survie : poudre de diamant, brindille d'Ent, cœur de démon (créatif seulement).
-- Volonté concentrée (il faut le Taglock), chaudron, autres recettes de la marmite, étagère à poupées, bol sacrificiel, brasero, autel du loup.
-- Chapitres 5 à 12.
+- Autel : stock et recharge de puissance, chat familier, tête de Binky.
+- Plantes : Grassper avec redstone et objet visible, crapauds et hiboux.
+- Blocs : chaudron, étagère à poupées, bol sacrificiel, brasero, autel du loup.
+- Rituels : invocation, infusion, malédiction, Chasseur cornu, Lilith. Kit de lien sur un lit.
+- Chapitres 6 à 12 : brassage, poupées, vampires, loups-garous, miroirs, équipement, livres.
+
+## Provisoire
+La mandragore a l'apparence d'un poisson d'argent. « Gold Nodule » = pépite d'or (validé).

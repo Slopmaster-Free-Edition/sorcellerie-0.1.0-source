@@ -111,6 +111,9 @@ public class SorcellerieJeiPlugin implements IModPlugin {
     }
 
     private static ItemStack stack(String id, int count) {
+        if (id.equals("sorcellerie:player_taglock")) {
+            id = "sorcellerie:bound_taglock_kit";
+        }
         return new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(id)), count);
     }
 

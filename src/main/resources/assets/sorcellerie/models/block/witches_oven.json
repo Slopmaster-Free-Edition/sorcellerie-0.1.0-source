@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/cube_bottom_top",
   "textures": {
-    "top": "minecraft:block/furnace_top",
-    "side": "minecraft:block/furnace_front",
-    "bottom": "minecraft:block/furnace_top"
+    "top": "sorcellerie:block/oven_top",
+    "side": "sorcellerie:block/oven_side",
+    "bottom": "sorcellerie:block/oven_top"
   }
 }

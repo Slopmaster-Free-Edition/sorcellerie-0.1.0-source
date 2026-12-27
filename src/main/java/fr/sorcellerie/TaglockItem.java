@@ -22,6 +22,9 @@ public class TaglockItem extends Item {
         if (!player.level().isClientSide()) {
             ItemStack bound = new ItemStack(ModRituals.BOUND_TAGLOCK_KIT.get());
             bind(bound, entity.getStringUUID(), entity.getName().getString());
+            if (entity instanceof Player) {
+                CustomData.update(DataComponents.CUSTOM_DATA, bound, tag -> tag.putString("player", "true"));
+            }
             stack.consume(1, player);
             if (!player.addItem(bound)) {
                 net.minecraft.world.level.block.Block.popResource(player.level(), player.blockPosition(), bound);

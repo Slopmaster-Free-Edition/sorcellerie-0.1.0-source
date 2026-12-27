@@ -1,8 +1,8 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "particle": "minecraft:block/iron_block",
-    "t": "minecraft:block/iron_block"
+    "particle": "sorcellerie:block/kettle_iron",
+    "t": "sorcellerie:block/kettle_iron"
   },
   "elements": [
     {
