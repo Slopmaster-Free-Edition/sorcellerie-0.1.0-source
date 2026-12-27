@@ -24,9 +24,9 @@ public class MutandisItem extends Item {
         String id = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).toString();
         if (id.equals("minecraft:wheat")) {
             if (!level.isClientSide()) {
-                List<Block> results = List.of(Sorcellerie.BELLADONNA.get(), Sorcellerie.MANDRAKE.get(),
-                        Sorcellerie.WATER_ARTICHOKE.get(), Sorcellerie.SNOWBELL.get(),
-                        Sorcellerie.WOLFSBANE.get(), Sorcellerie.WORMWOOD.get());
+                List<Block> results = List.of(Sorcellerie.BELLADONNA_CROP.get(), Sorcellerie.MANDRAKE_CROP.get(),
+                        Sorcellerie.WATER_ARTICHOKE_CROP.get(), Sorcellerie.SNOWBELL_CROP.get(),
+                        Sorcellerie.WOLFSBANE_CROP.get(), Sorcellerie.WORMWOOD_CROP.get());
                 // Only crops that can live here (water, cold...).
                 List<Block> possible = results.stream()
                         .filter(block -> block.defaultBlockState().canSurvive(level, pos))
@@ -36,6 +36,28 @@ public class MutandisItem extends Item {
                     level.setBlock(pos, result.defaultBlockState(), 3);
                     context.getItemInHand().consume(1, context.getPlayer());
                 }
+            }
+            return InteractionResult.SUCCESS;
+        }
+        BlockPos below = pos.below();
+        String ground = BuiltInRegistries.BLOCK.getKey(level.getBlockState(below).getBlock()).toString();
+        boolean vanillaSapling = id.startsWith("minecraft:")
+                && (id.endsWith("_sapling") || id.equals("minecraft:mangrove_propagule"));
+        boolean mutableMoss = id.equals("sorcellerie:spanish_moss")
+                && (ground.equals("minecraft:netherrack") || ground.equals("minecraft:stone"))
+                && level.getRawBrightness(pos, 0) < 8;
+        if (vanillaSapling || mutableMoss || id.equals("sorcellerie:ember_moss")) {
+            if (!level.isClientSide()) {
+                Block result;
+                if (vanillaSapling) {
+                    List<Block> saplings = List.of(ModPlants.ROWAN_SAPLING.get(), ModPlants.ALDER_SAPLING.get(),
+                            ModPlants.HAWTHORN_SAPLING.get());
+                    result = saplings.get(level.getRandom().nextInt(saplings.size()));
+                } else {
+                    result = mutableMoss ? ModPlants.EMBER_MOSS.get() : ModPlants.GLINTWEED.get();
+                }
+                level.setBlock(pos, result.defaultBlockState(), 3);
+                context.getItemInHand().consume(1, context.getPlayer());
             }
             return InteractionResult.SUCCESS;
         }

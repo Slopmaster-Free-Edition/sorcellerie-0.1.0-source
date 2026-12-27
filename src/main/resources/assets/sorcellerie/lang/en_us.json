@@ -31,5 +31,20 @@
   "block.sorcellerie.wormwood_seeds": "Wormwood Seeds",
   "block.sorcellerie.wormwood": "Wormwood Seeds",
   "block.sorcellerie.wispy_cotton_seeds": "Wispy Cotton Seeds",
-  "block.sorcellerie.wispy_cotton": "Wispy Cotton Seeds"
+  "block.sorcellerie.wispy_cotton": "Wispy Cotton Seeds",
+  "block.sorcellerie.spanish_moss": "Spanish Moss",
+  "block.sorcellerie.ember_moss": "Ember Moss",
+  "block.sorcellerie.glintweed": "Glintweed",
+  "block.sorcellerie.rowan_leaves": "Rowan Leaves",
+  "block.sorcellerie.rowan_planks": "Rowan Wood Planks",
+  "block.sorcellerie.rowan_sapling": "Rowan Sapling",
+  "block.sorcellerie.alder_log": "Alder Log",
+  "block.sorcellerie.alder_leaves": "Alder Leaves",
+  "block.sorcellerie.alder_planks": "Alder Wood Planks",
+  "block.sorcellerie.alder_sapling": "Alder Sapling",
+  "block.sorcellerie.hawthorn_log": "Hawthorn Log",
+  "block.sorcellerie.hawthorn_leaves": "Hawthorn Leaves",
+  "block.sorcellerie.hawthorn_planks": "Hawthorn Wood Planks",
+  "block.sorcellerie.hawthorn_sapling": "Hawthorn Sapling",
+  "item.sorcellerie.rowan_berries": "Rowan Berries"
 }

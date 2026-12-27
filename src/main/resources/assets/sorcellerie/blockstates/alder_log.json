@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "sorcellerie:block/alder_log"
+    },
+    "axis=z": {
+      "model": "sorcellerie:block/alder_log_horizontal",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "sorcellerie:block/alder_log_horizontal",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

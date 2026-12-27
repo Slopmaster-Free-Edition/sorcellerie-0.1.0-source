@@ -31,5 +31,20 @@
   "block.sorcellerie.wormwood_seeds": "Graines d’absinthe",
   "block.sorcellerie.wormwood": "Graines d’absinthe",
   "block.sorcellerie.wispy_cotton_seeds": "Graines de coton vaporeux",
-  "block.sorcellerie.wispy_cotton": "Graines de coton vaporeux"
+  "block.sorcellerie.wispy_cotton": "Graines de coton vaporeux",
+  "block.sorcellerie.spanish_moss": "Mousse espagnole",
+  "block.sorcellerie.ember_moss": "Mousse de braise",
+  "block.sorcellerie.glintweed": "Herbe luisante",
+  "block.sorcellerie.rowan_leaves": "Feuilles de sorbier",
+  "block.sorcellerie.rowan_planks": "Planches de sorbier",
+  "block.sorcellerie.rowan_sapling": "Pousse de sorbier",
+  "block.sorcellerie.alder_log": "Bûche d’aulne",
+  "block.sorcellerie.alder_leaves": "Feuilles d’aulne",
+  "block.sorcellerie.alder_planks": "Planches d’aulne",
+  "block.sorcellerie.alder_sapling": "Pousse d’aulne",
+  "block.sorcellerie.hawthorn_log": "Bûche d’aubépine",
+  "block.sorcellerie.hawthorn_leaves": "Feuilles d’aubépine",
+  "block.sorcellerie.hawthorn_planks": "Planches d’aubépine",
+  "block.sorcellerie.hawthorn_sapling": "Pousse d’aubépine",
+  "item.sorcellerie.rowan_berries": "Baies de sorbier"
 }

@@ -30,7 +30,7 @@ public class Sorcellerie {
     public static final DeferredRegister<CreativeModeTab> TABS =
             DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MODID);
 
-    private static final List<DeferredItem<?>> TAB_ITEMS = new ArrayList<>();
+    static final List<DeferredItem<?>> TAB_ITEMS = new ArrayList<>();
 
     public static final DeferredBlock<AltarBlock> ALTAR = BLOCKS.registerBlock("altar",
             AltarBlock::new, p -> p.strength(2.0F, 6.0F).requiresCorrectToolForDrops());
@@ -62,53 +62,53 @@ public class Sorcellerie {
     public static final DeferredItem<Item> WOOD_ASH = ITEMS.registerSimpleItem("wood_ash");
     public static final DeferredItem<MutandisItem> MUTANDIS = ITEMS.registerItem("mutandis", MutandisItem::new);
 
-    public static final DeferredBlock<ModCropBlock> BELLADONNA = BLOCKS.registerBlock("belladonna",
+    public static final DeferredBlock<ModCropBlock> BELLADONNA_CROP = BLOCKS.registerBlock("belladonna",
             p -> new ModCropBlock(p, ModCropBlock.Soil.NORMAL, () -> Sorcellerie.BELLADONNA_SEEDS.get(), List.of(BELLADONNA_FLOWER)),
             Sorcellerie::crop);
     public static final DeferredItem<BlockItem> BELLADONNA_SEEDS =
-            ITEMS.registerSimpleBlockItem("belladonna_seeds", BELLADONNA);
+            ITEMS.registerSimpleBlockItem("belladonna_seeds", BELLADONNA_CROP);
 
-    public static final DeferredBlock<ModCropBlock> MANDRAKE = BLOCKS.registerBlock("mandrake",
+    public static final DeferredBlock<ModCropBlock> MANDRAKE_CROP = BLOCKS.registerBlock("mandrake",
             p -> new ModCropBlock(p, ModCropBlock.Soil.NORMAL, () -> Sorcellerie.MANDRAKE_SEEDS.get(), List.of(MANDRAKE_ROOT)),
             Sorcellerie::crop);
     public static final DeferredItem<BlockItem> MANDRAKE_SEEDS =
-            ITEMS.registerSimpleBlockItem("mandrake_seeds", MANDRAKE);
+            ITEMS.registerSimpleBlockItem("mandrake_seeds", MANDRAKE_CROP);
 
-    public static final DeferredBlock<ModCropBlock> WATER_ARTICHOKE = BLOCKS.registerBlock("water_artichoke",
+    public static final DeferredBlock<ModCropBlock> WATER_ARTICHOKE_CROP = BLOCKS.registerBlock("water_artichoke",
             p -> new ModCropBlock(p, ModCropBlock.Soil.NEXT_TO_WATER, () -> Sorcellerie.WATER_ARTICHOKE_SEEDS.get(), List.of(WATER_ARTICHOKE_GLOBE)),
             Sorcellerie::crop);
     public static final DeferredItem<BlockItem> WATER_ARTICHOKE_SEEDS =
-            ITEMS.registerSimpleBlockItem("water_artichoke_seeds", WATER_ARTICHOKE);
+            ITEMS.registerSimpleBlockItem("water_artichoke_seeds", WATER_ARTICHOKE_CROP);
 
-    public static final DeferredBlock<ModCropBlock> SNOWBELL = BLOCKS.registerBlock("snowbell",
+    public static final DeferredBlock<ModCropBlock> SNOWBELL_CROP = BLOCKS.registerBlock("snowbell",
             p -> new ModCropBlock(p, ModCropBlock.Soil.COLD_OR_SNOW, () -> Sorcellerie.SNOWBELL_SEEDS.get(), List.of(() -> Items.SNOWBALL, ICICLE)),
             Sorcellerie::crop);
     public static final DeferredItem<BlockItem> SNOWBELL_SEEDS =
-            ITEMS.registerSimpleBlockItem("snowbell_seeds", SNOWBELL);
+            ITEMS.registerSimpleBlockItem("snowbell_seeds", SNOWBELL_CROP);
 
-    public static final DeferredBlock<ModCropBlock> WOLFSBANE = BLOCKS.registerBlock("wolfsbane",
+    public static final DeferredBlock<ModCropBlock> WOLFSBANE_CROP = BLOCKS.registerBlock("wolfsbane",
             p -> new ModCropBlock(p, ModCropBlock.Soil.NORMAL, () -> Sorcellerie.WOLFSBANE_SEEDS.get(), List.of(WOLFSBANE)),
             Sorcellerie::crop);
     public static final DeferredItem<BlockItem> WOLFSBANE_SEEDS =
-            ITEMS.registerSimpleBlockItem("wolfsbane_seeds", WOLFSBANE);
+            ITEMS.registerSimpleBlockItem("wolfsbane_seeds", WOLFSBANE_CROP);
 
-    public static final DeferredBlock<ModCropBlock> WORMWOOD = BLOCKS.registerBlock("wormwood",
+    public static final DeferredBlock<ModCropBlock> WORMWOOD_CROP = BLOCKS.registerBlock("wormwood",
             p -> new ModCropBlock(p, ModCropBlock.Soil.NORMAL, () -> Sorcellerie.WORMWOOD_SEEDS.get(), List.of(WORMWOOD)),
             Sorcellerie::crop);
     public static final DeferredItem<BlockItem> WORMWOOD_SEEDS =
-            ITEMS.registerSimpleBlockItem("wormwood_seeds", WORMWOOD);
+            ITEMS.registerSimpleBlockItem("wormwood_seeds", WORMWOOD_CROP);
 
-    public static final DeferredBlock<ModCropBlock> WISPY_COTTON = BLOCKS.registerBlock("wispy_cotton",
+    public static final DeferredBlock<ModCropBlock> WISPY_COTTON_CROP = BLOCKS.registerBlock("wispy_cotton",
             p -> new ModCropBlock(p, ModCropBlock.Soil.NORMAL, () -> Sorcellerie.WISPY_COTTON_SEEDS.get(), List.of(WISPY_COTTON)),
             Sorcellerie::crop);
     public static final DeferredItem<BlockItem> WISPY_COTTON_SEEDS =
-            ITEMS.registerSimpleBlockItem("wispy_cotton_seeds", WISPY_COTTON);
+            ITEMS.registerSimpleBlockItem("wispy_cotton_seeds", WISPY_COTTON_CROP);
 
     static {
         for (DeferredBlock<?> block : List.of(ALTAR, CHALICE, FILLED_CHALICE, CANDELABRA, DEMON_HEART, ROWAN_LOG)) {
             TAB_ITEMS.add(ITEMS.registerSimpleBlockItem(block.getId().getPath(), block));
         }
-        TAB_ITEMS.addAll(List.of(BELLADONNA_FLOWER,
+        for (DeferredItem<?> item : new DeferredItem<?>[] {BELLADONNA_FLOWER,
                 MANDRAKE_ROOT,
                 WATER_ARTICHOKE_GLOBE,
                 ICICLE,
@@ -123,7 +123,9 @@ public class Sorcellerie {
                 SNOWBELL_SEEDS,
                 WOLFSBANE_SEEDS,
                 WORMWOOD_SEEDS,
-                WISPY_COTTON_SEEDS));
+                WISPY_COTTON_SEEDS}) {
+            TAB_ITEMS.add(item);
+        }
         TABS.register("main", () -> CreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.sorcellerie"))
                 .icon(() -> TAB_ITEMS.get(0).get().getDefaultInstance())
@@ -141,6 +143,8 @@ public class Sorcellerie {
     }
 
     public Sorcellerie(IEventBus modEventBus) {
+        ModPlants.init();
+        NeoForge.EVENT_BUS.addListener(PlantDrops::onBlockDrops);
         BLOCKS.register(modEventBus);
         ITEMS.register(modEventBus);
         TABS.register(modEventBus);

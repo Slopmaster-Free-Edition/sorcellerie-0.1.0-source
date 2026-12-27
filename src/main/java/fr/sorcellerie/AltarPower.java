@@ -45,6 +45,14 @@ public final class AltarPower {
             SOURCES.put(Sorcellerie.MODID + ":" + crop, new Source(crop, 20, 4));
         }
         group("vines", 50, 2, "vine");
+        for (String moss : new String[] {"spanish_moss", "ember_moss", "glintweed"}) {
+            SOURCES.put(Sorcellerie.MODID + ":" + moss, new Source("vines", 50, 2));
+        }
+        for (String tree : new String[] {"rowan", "alder", "hawthorn"}) {
+            SOURCES.put(Sorcellerie.MODID + ":" + tree + "_leaves", new Source("leaves_" + tree, 50, 1));
+            SOURCES.put(Sorcellerie.MODID + ":" + tree + "_sapling", new Source("sapling_" + tree, 20, 4));
+            SOURCES.put(Sorcellerie.MODID + ":" + tree + "_log", new Source("log_" + tree, 50, 1));
+        }
         for (String wood : new String[] {"oak", "spruce", "birch", "jungle", "acacia", "dark_oak", "mangrove",
                 "cherry", "pale_oak"}) {
             group("log_" + wood, 50, 1, wood + "_log", wood + "_wood",
