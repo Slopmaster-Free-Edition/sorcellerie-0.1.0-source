@@ -1,4 +1,4 @@
-# Sorcellerie 0.5.0 (contient la 0.4.0)
+# Sorcellerie 0.6.0
 Jamais compilé par moi. Minecraft 26.3 / NeoForge.
 
 ## Comment tester
@@ -29,14 +29,21 @@ Positions dans les machines : L = ligne (1 à 3), C = colonne (1 à 9).
   pépite d'or + ficelle = fil d'or ; 3 ficelles + fil d'or = tissu imprégné ; 4 cotons vaporeux = fil d'attrape-rêves.
 - Vérifier aussi : fermer puis rouvrir le monde, le contenu des machines doit rester ; casser une machine doit lâcher son contenu.
 
+### 0.6.0
+- Four, distillateur, rouet : nouveaux écrans (tes images). Les positions « L/C » ci-dessus ne servent plus.
+  Distillateur : 2 emplacements d'ingrédients, jarre en argile cuite dans le slot du dessous.
+  La larme de la déesse (3 ingrédients) est impossible pour l'instant : à décider.
+- Marmite (7 lingots de fer en forme de seau) : la poser sur feu, lave, magma ou feu de camp, autel à 14 blocs, clic droit avec un seau d'eau.
+  Jeter les ingrédients UN PAR UN dans l'ordre : seau de lave, redstone, poudre lumineuse, quartz, pierre = pierre accordée.
+  3 lingots d'or = calice. Récupérer à main vide ou avec une fiole. Mauvais ordre = cendres.
+
 ## Choix provisoires, à valider
-- Les machines utilisent l'écran d'un coffre (pas d'interface dédiée, pas de barre de progression).
 - Le distillateur exige un autel mais ne consomme pas encore de puissance.
 - « Charbon ou cendre » : le four ne produit que de la cendre.
 - « Gold Nodule » remplacé par la pépite d'or ; « Wool » = laine blanche.
 - 1 charbon = 8 bûches. Textures empruntées à Minecraft.
 
 ## Pas encore fait
-- En survie : pierre accordée, poudre de diamant, brindille d'Ent, cœur de démon (créatif seulement).
-- Volonté concentrée (il faut le Taglock), chaudron, marmite, étagère à poupées, bol sacrificiel, brasero, autel du loup.
+- En survie : poudre de diamant, brindille d'Ent, cœur de démon (créatif seulement).
+- Volonté concentrée (il faut le Taglock), chaudron, autres recettes de la marmite, étagère à poupées, bol sacrificiel, brasero, autel du loup.
 - Chapitres 5 à 12.

@@ -98,5 +98,8 @@
   "block.sorcellerie.spinning_wheel": "Rouet",
   "block.sorcellerie.grassper": "Grassper",
   "block.sorcellerie.fume_funnel": "Entonnoir à fumée",
-  "block.sorcellerie.filtered_fume_funnel": "Entonnoir à fumée filtré"
+  "block.sorcellerie.filtered_fume_funnel": "Entonnoir à fumée filtré",
+  "block.sorcellerie.kettle": "Marmite",
+  "message.sorcellerie.kettle.no_power": "La marmite n’a pas de puissance d’autel : tout est réduit en cendre.",
+  "message.sorcellerie.kettle.fizzle": "Mauvais ordre : tout est réduit en cendre."
 }

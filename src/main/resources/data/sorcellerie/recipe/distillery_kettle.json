@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "sorcellerie:clay_jar",
+    "sorcellerie:clay_jar",
+    "sorcellerie:clay_jar",
+    "sorcellerie:clay_jar",
+    "minecraft:iron_ingot",
+    "minecraft:iron_ingot",
+    "sorcellerie:kettle",
+    "sorcellerie:attuned_stone"
+  ],
+  "result": {
+    "id": "sorcellerie:distillery",
+    "count": 1
+  }
+}

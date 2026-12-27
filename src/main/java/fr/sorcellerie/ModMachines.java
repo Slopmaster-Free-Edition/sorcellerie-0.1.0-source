@@ -1,10 +1,12 @@
 package fr.sorcellerie;
 
 import net.minecraft.core.registries.Registries;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.common.extensions.IMenuTypeExtension;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -37,9 +39,36 @@ public final class ModMachines {
             ENTITIES.register("machine", () -> new BlockEntityType<>(MachineBlockEntity::new,
                     WITCHES_OVEN.get(), DISTILLERY.get(), SPINNING_WHEEL.get(), GRASSPER.get()));
 
+    private static final DeferredRegister<MenuType<?>> MENUS =
+            DeferredRegister.create(Registries.MENU, Sorcellerie.MODID);
+
+    public static final DeferredHolder<MenuType<?>, MenuType<MachineMenu>> OVEN_MENU = MENUS.register("witches_oven",
+            () -> IMenuTypeExtension.create((id, inventory, buffer) ->
+                    MachineMenu.client(ModMachines.OVEN_MENU.get(), id, inventory, MachineBlock.Kind.OVEN)));
+    public static final DeferredHolder<MenuType<?>, MenuType<MachineMenu>> DISTILLERY_MENU = MENUS.register("distillery",
+            () -> IMenuTypeExtension.create((id, inventory, buffer) ->
+                    MachineMenu.client(ModMachines.DISTILLERY_MENU.get(), id, inventory, MachineBlock.Kind.DISTILLERY)));
+    public static final DeferredHolder<MenuType<?>, MenuType<MachineMenu>> SPINNING_MENU = MENUS.register("spinning_wheel",
+            () -> IMenuTypeExtension.create((id, inventory, buffer) ->
+                    MachineMenu.client(ModMachines.SPINNING_MENU.get(), id, inventory, MachineBlock.Kind.SPINNING_WHEEL)));
+
+    static MenuType<MachineMenu> menu(MachineBlock.Kind kind) {
+        return switch (kind) {
+            case OVEN -> OVEN_MENU.get();
+            case DISTILLERY -> DISTILLERY_MENU.get();
+            default -> SPINNING_MENU.get();
+        };
+    }
+
+    public static final DeferredBlock<KettleBlock> KETTLE = Sorcellerie.BLOCKS.registerBlock("kettle",
+            KettleBlock::new, p -> p.strength(2.5F).noOcclusion());
+    public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<KettleBlockEntity>> KETTLE_ENTITY =
+            ENTITIES.register("kettle", () -> new BlockEntityType<>(KettleBlockEntity::new, KETTLE.get()));
+
     static void init(IEventBus modEventBus) {
         ENTITIES.register(modEventBus);
-        for (DeferredBlock<?> block : new DeferredBlock<?>[] {WITCHES_OVEN, DISTILLERY, SPINNING_WHEEL, GRASSPER, FUME_FUNNEL, FILTERED_FUME_FUNNEL}) {
+        MENUS.register(modEventBus);
+        for (DeferredBlock<?> block : new DeferredBlock<?>[] {KETTLE, WITCHES_OVEN, DISTILLERY, SPINNING_WHEEL, GRASSPER, FUME_FUNNEL, FILTERED_FUME_FUNNEL}) {
             Sorcellerie.TAB_ITEMS.add(Sorcellerie.ITEMS.registerSimpleBlockItem(block.getId().getPath(), block));
         }
         for (String name : new String[] {"soft_clay",

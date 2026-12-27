@@ -14,7 +14,8 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -29,6 +30,44 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
     private int fuelLeft;
     private boolean powered;
     private int powerTimer;
+    private boolean missingAltar;
+
+    /** Sent to the open screen. */
+    private final ContainerData data = new ContainerData() {
+        @Override
+        public int get(int index) {
+            if (index == 0) {
+                return progress;
+            }
+            if (index == 1) {
+                return getBlockState().getBlock() instanceof MachineBlock block
+                        && block.kind == MachineBlock.Kind.SPINNING_WHEEL ? 100 : 200;
+            }
+            return missingAltar ? 1 : 0;
+        }
+
+        @Override
+        public void set(int index, int value) {
+        }
+
+        @Override
+        public int getCount() {
+            return 3;
+        }
+    };
+
+    static boolean accepts(MachineBlock.Kind kind, int slot, ItemStack stack) {
+        if (kind == MachineBlock.Kind.OVEN) {
+            if (slot == 0) {
+                return stack.is(ItemTags.LOGS) || stack.is(ItemTags.SAPLINGS);
+            }
+            if (slot == 18) {
+                return id(stack).equals("minecraft:coal") || id(stack).equals("minecraft:charcoal");
+            }
+            return id(stack).equals("sorcellerie:clay_jar");
+        }
+        return kind != MachineBlock.Kind.DISTILLERY || slot != 18 || id(stack).equals("sorcellerie:clay_jar");
+    }
 
     public MachineBlockEntity(BlockPos pos, BlockState state) {
         super(ModMachines.MACHINE_ENTITY.get(), pos, state);
@@ -56,7 +95,8 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
 
     @Override
     protected AbstractContainerMenu createMenu(int containerId, Inventory inventory) {
-        return ChestMenu.threeRows(containerId, inventory, this);
+        MachineBlock.Kind kind = ((MachineBlock) getBlockState().getBlock()).kind;
+        return new MachineMenu(ModMachines.menu(kind), containerId, inventory, kind, this, data);
     }
 
     @Override
@@ -82,7 +122,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
         }
         switch (block.kind) {
             case OVEN -> tickOven();
-            case DISTILLERY -> tickRecipes(MachineRecipes.DISTILLING, new int[] {1, 2, 3},
+            case DISTILLERY -> tickRecipes(MachineRecipes.DISTILLING, new int[] {1, 2},
                     new int[] {7, 8, 16, 17}, 200, true);
             case SPINNING_WHEEL -> tickRecipes(MachineRecipes.SPINNING, new int[] {1, 9, 11, 19},
                     new int[] {10}, 100, false);
@@ -158,13 +198,15 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
         MachineRecipes.Recipe recipe = find(recipes, inputs);
         if (recipe == null) {
             progress = 0;
+            missingAltar = false;
             return;
         }
         if (distillery) {
             if (powerTimer-- <= 0) {
                 powerTimer = 40;
-                powered = hasAltar();
+                powered = altarNear(level, worldPosition);
             }
+            missingAltar = !powered;
             long jars = recipe.outputs().stream().filter(o -> o.startsWith("sorcellerie:jar_of_")).count();
             if (!powered || jars > 0 && (!id(items.get(18)).equals("sorcellerie:clay_jar")
                     || items.get(18).getCount() < jars)) {
@@ -226,9 +268,8 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
     }
 
     /** A complete altar (6 carpeted blocks) within 14 blocks. */
-    private boolean hasAltar() {
-        for (BlockPos pos : BlockPos.betweenClosed(worldPosition.offset(-14, -14, -14),
-                worldPosition.offset(14, 14, 14))) {
+    static boolean altarNear(Level level, BlockPos centre) {
+        for (BlockPos pos : BlockPos.betweenClosed(centre.offset(-14, -14, -14), centre.offset(14, 14, 14))) {
             if (level.getBlockState(pos).is(Sorcellerie.ALTAR.get())) {
                 List<BlockPos> altar = AltarBlock.findStructure(level, pos.immutable());
                 if (altar != null && altar.stream()
