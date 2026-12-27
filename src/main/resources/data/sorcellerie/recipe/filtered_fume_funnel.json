@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "sorcellerie:fume_funnel",
+    "sorcellerie:attuned_stone",
+    "sorcellerie:diamond_dust"
+  ],
+  "result": {
+    "id": "sorcellerie:filtered_fume_funnel",
+    "count": 1
+  }
+}

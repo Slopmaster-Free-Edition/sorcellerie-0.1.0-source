@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "sorcellerie:block/hawthorn_slab"
+    },
+    "type=top": {
+      "model": "sorcellerie:block/hawthorn_slab_top"
+    },
+    "type=double": {
+      "model": "sorcellerie:block/hawthorn_planks"
+    }
+  }
+}

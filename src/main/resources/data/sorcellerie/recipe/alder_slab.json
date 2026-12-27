@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "sorcellerie:alder_planks"
+  },
+  "result": {
+    "id": "sorcellerie:alder_slab",
+    "count": 6
+  }
+}

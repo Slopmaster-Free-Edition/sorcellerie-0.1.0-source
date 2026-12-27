@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PP",
+    "PP",
+    "PP"
+  ],
+  "key": {
+    "P": "sorcellerie:rowan_planks"
+  },
+  "result": {
+    "id": "sorcellerie:rowan_door",
+    "count": 3
+  }
+}

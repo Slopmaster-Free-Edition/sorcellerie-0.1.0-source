@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "III",
+    "IFI",
+    "III"
+  ],
+  "key": {
+    "I": "minecraft:iron_bars",
+    "F": "minecraft:furnace"
+  },
+  "result": {
+    "id": "sorcellerie:witches_oven",
+    "count": 1
+  }
+}

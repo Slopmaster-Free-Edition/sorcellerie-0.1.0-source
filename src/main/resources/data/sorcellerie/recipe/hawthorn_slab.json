@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP"
+  ],
+  "key": {
+    "P": "sorcellerie:hawthorn_planks"
+  },
+  "result": {
+    "id": "sorcellerie:hawthorn_slab",
+    "count": 6
+  }
+}

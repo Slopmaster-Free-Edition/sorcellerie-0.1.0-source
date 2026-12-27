@@ -5,6 +5,22 @@
     "sorcellerie:hawthorn_log",
     "sorcellerie:rowan_planks",
     "sorcellerie:alder_planks",
-    "sorcellerie:hawthorn_planks"
+    "sorcellerie:hawthorn_planks",
+    "sorcellerie:rowan_stairs",
+    "sorcellerie:alder_stairs",
+    "sorcellerie:hawthorn_stairs",
+    "sorcellerie:rowan_slab",
+    "sorcellerie:alder_slab",
+    "sorcellerie:hawthorn_slab",
+    "sorcellerie:rowan_fence",
+    "sorcellerie:alder_fence",
+    "sorcellerie:hawthorn_fence",
+    "sorcellerie:rowan_fence_gate",
+    "sorcellerie:alder_fence_gate",
+    "sorcellerie:hawthorn_fence_gate",
+    "sorcellerie:rowan_door",
+    "sorcellerie:alder_door",
+    "sorcellerie:hawthorn_door",
+    "sorcellerie:spinning_wheel"
   ]
 }

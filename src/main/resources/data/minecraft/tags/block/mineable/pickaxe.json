@@ -3,6 +3,10 @@
     "sorcellerie:altar",
     "sorcellerie:chalice",
     "sorcellerie:filled_chalice",
-    "sorcellerie:candelabra"
+    "sorcellerie:candelabra",
+    "sorcellerie:witches_oven",
+    "sorcellerie:distillery",
+    "sorcellerie:fume_funnel",
+    "sorcellerie:filtered_fume_funnel"
   ]
 }

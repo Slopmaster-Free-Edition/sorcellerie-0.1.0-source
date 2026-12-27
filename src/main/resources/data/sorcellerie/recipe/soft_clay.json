@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:clay_ball",
+    "minecraft:water_bucket",
+    "sorcellerie:wood_ash"
+  ],
+  "result": {
+    "id": "sorcellerie:soft_clay",
+    "count": 1
+  }
+}

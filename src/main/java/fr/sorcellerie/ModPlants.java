@@ -47,6 +47,9 @@ public final class ModPlants {
     public static final DeferredBlock<TreeSaplingBlock> HAWTHORN_SAPLING = Sorcellerie.BLOCKS.registerBlock("hawthorn_sapling",
             p -> new TreeSaplingBlock(p, () -> ModPlants.HAWTHORN_LOG.get(), () -> ModPlants.HAWTHORN_LEAVES.get()), p -> plant(p));
 
+    public static final DeferredBlock<CritterSnareBlock> CRITTER_SNARE = Sorcellerie.BLOCKS.registerBlock("critter_snare",
+            CritterSnareBlock::new, p -> p.noCollision().instabreak().sound(SoundType.GRASS));
+
     private static BlockBehaviour.Properties plant(BlockBehaviour.Properties properties) {
         return properties.noCollision().randomTicks().instabreak()
                 .sound(SoundType.GRASS).pushReaction(PushReaction.POPPED);
@@ -54,7 +57,7 @@ public final class ModPlants {
 
     /** Must be called from the mod constructor. */
     static void init() {
-        for (DeferredBlock<?> block : new DeferredBlock<?>[] {SPANISH_MOSS,
+        for (DeferredBlock<?> block : new DeferredBlock<?>[] {CRITTER_SNARE, SPANISH_MOSS,
                 EMBER_MOSS,
                 GLINTWEED,
                 ALDER_LOG,

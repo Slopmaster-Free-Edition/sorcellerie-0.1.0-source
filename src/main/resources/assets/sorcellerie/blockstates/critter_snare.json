@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "captured=0": {
+      "model": "sorcellerie:block/critter_snare"
+    },
+    "captured=1": {
+      "model": "sorcellerie:block/critter_snare"
+    },
+    "captured=2": {
+      "model": "sorcellerie:block/critter_snare"
+    }
+  }
+}

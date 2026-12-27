@@ -1,46 +1,45 @@
-# Sorcellerie 0.2.0 : chapitre 2 et début du chapitre 3
-Cible : Minecraft 26.3, NeoForge 26.3.0.119, Java 25.
-**Jamais compilé ni testé en jeu** (seulement la syntaxe Java et la validité des JSON).
+# Sorcellerie 0.5.0 (contient la 0.4.0)
+Jamais compilé par moi. Minecraft 26.3 / NeoForge.
 
-## Compiler
-- Sur PC avec JDK 25 et internet : `gradlew build` (Windows) ou `bash gradlew build`. Le .jar est dans `build/libs/`.
-- Sans rien installer : envoyer tout le dossier (y compris `.github`) dans un dépôt GitHub, onglet Actions, télécharger `sorcellerie-jar`.
+## Comment tester
+Les objets sont dans l'onglet créatif « Sorcellerie ». Pour les butins (mandragore, cisailles, herbes, piège),
+passer en survie (`/gamemode survival`) : casser un bloc en créatif ne déclenche rien. Hors mode paisible.
 
-## Tester (en créatif)
-1. Poser 6 autels en rectangle 2x3.
-2. Clic droit sur le dessus de chaque autel avec un tapis.
-3. Clic droit à main vide : puissance affichée.
-4. Poser torche, bougie, candélabre, calice, crâne ou cœur de démon sur l'autel et recliquer.
-5. Calice rempli : redstone en main principale + seau d'eau en main secondaire, clic droit sur le calice posé sur l'autel.
+Positions dans les machines : L = ligne (1 à 3), C = colonne (1 à 9).
 
-## Choix faits là où le cahier des charges ne précise pas (à valider)
-- Le tapis est intégré au bloc (sinon il occuperait la place des objets posés sur l'autel).
-- Un seul luminaire, un seul calice et une seule tête comptent (le meilleur de chaque).
-- « Vines / Spanish Moss... » et « Dirt / Grass... » : un plafond commun par ligne.
-- Bois écorcé compté avec sa bûche ; tiges de melon et citrouille comptées avec leur culture.
-- Recette de l'autel sans forme, 1 bloc par fabrication.
-- Textures provisoires : textures vanilla.
+### 0.4.0
+- Boiseries : fabriquer escaliers, dalles, barrières, portillons, portes avec des planches de sorbier, aulne, aubépine ; les poser, les casser.
+- Mandragore : planter les graines sur terre labourée, poudre d'os jusqu'à maturité, casser DE JOUR en survie. Créature, cri, nausée, lenteur, cécité.
+- Critter Snare : Mutandis sur une pousse vanilla (1 chance sur 4). `/summon frog` ou `/summon bat` sur le piège, puis le casser en survie.
+
+### 0.5.0
+- Grassper : Mutandis sur une herbe courte. Clic droit avec un objet pour le poser, à main vide pour le reprendre (l'objet n'est pas affiché).
+- Jarre : 3 boules d'argile = jarre molle, cuite au four vanilla = jarre en argile.
+- Four de sorcière (8 barreaux de fer autour d'un four) : bûche ou pousse en L1C1, charbon en L3C1, jarres en L3C9.
+  Après 10 s : cendre en L2C5, fumée en L2C8. Sorbier = fumée fétide, aulne = souffle magique, aubépine = odeur de pureté.
+  Fumée : 25 % seul, 50 % avec 1 entonnoir, 80 % avec 2, 100 % avec 2 filtrés (collés sur les côtés ou le dessus).
+- Distillateur : autel complet (6 blocs avec tapis) à 14 blocs ou moins. Ingrédients en L1C2 à L1C4, jarres vides en L3C1.
+  Sorties en L1C8, L1C9, L2C8, L2C9 après 10 s. Essai : fumée fétide + cendre de bois = impureté puante.
+  Autres : odeur de pureté + impureté = esprit de l'au-delà + goutte de chance ; souffle magique + racine de mandragore = esprits distillés ;
+  fumée fétide + pierre accordée = huile de vitriol + pierre fondue ; souffle magique + impureté = tormentum ;
+  odeur de pureté + glintweed + lapis = larme de la déesse ; diamant + vitriol = vapeur de diamant ;
+  cœur de démon + vitriol = sang de démon ; impureté + cœur de démon = mal raffiné.
+- Rouet (planches de sorbier, bâtons, fer) : entrées en L1C2, L2C1, L2C3, L3C2 ; sortie en L2C2 après 5 s.
+  3 spanish moss + brindille d'Ent = armature ; armature + laine blanche + ficelle = poupée ;
+  pépite d'or + ficelle = fil d'or ; 3 ficelles + fil d'or = tissu imprégné ; 4 cotons vaporeux = fil d'attrape-rêves.
+- Vérifier aussi : fermer puis rouvrir le monde, le contenu des machines doit rester ; casser une machine doit lâcher son contenu.
+
+## Choix provisoires, à valider
+- Les machines utilisent l'écran d'un coffre (pas d'interface dédiée, pas de barre de progression).
+- Le distillateur exige un autel mais ne consomme pas encore de puissance.
+- « Charbon ou cendre » : le four ne produit que de la cendre.
+- « Gold Nodule » remplacé par la pépite d'or ; « Wool » = laine blanche.
+- 1 charbon = 8 bûches. Textures empruntées à Minecraft.
+
+## Contradiction trouvée
+Fumée fétide + pierre accordée donne à la fois l'huile de vitriol (n°47) et la pierre fondue (n°49) : j'ai mis les deux en sortie.
 
 ## Pas encore fait
-- Recharge et stock de puissance (aucune valeur chiffrée dans le texte), bonus du chat familier.
-- Plantes, mousses et arbres du mod dans le calcul (ils n'existent pas encore).
-- Vin rouge, tête de Binky.
-- En survie : sorbier (bûche), calice (marmite) et cœur de démon (démons) pas encore obtenables.
-- Chapitres 3 à 12.
-
-## Nouveau en 0.2.0 (à tester ; jamais compilé par moi)
-- 7 cultures : belladone, mandragore, artichaut d’eau, perce-neige, aconit, absinthe, coton vaporeux. Elles comptent dans la puissance de l’autel (20 max par type, 4 points).
-- Mutandis : sur du blé planté, le transforme en culture du mod ; ailleurs, agit comme la poudre d’os.
-- Herbes hautes : graines de mandragore, et de belladone si cassées à la houe (chance 5 %).
-
-Valeurs non précisées, choisies par moi : chance 5 %, 1 produit et 1 à 3 graines par récolte, mutation au hasard parmi les cultures pouvant vivre à cet endroit, 1 Mutandis par fabrication.
-
-## Manque encore au chapitre 3
-- Mob mandragore (récolte de jour), Spanish Moss, Ember Moss, Glintweed, Critter Snare, arbres sorbier, aulne et aubépine.
-- La Cendre de bois vient du four de sorcière (chapitre 4) : en créatif pour l’instant.
-
-## Tes précisions (à appliquer)
-1. Poupée : suivre la fiche n°108.
-2. Ember Moss : obtenue d’abord par Mutandis, puis se propage une fois plantée.
-3. Brew of Wolfsbane : dégâts accrus aux chiens, loups et loups-garous. Brew of Wolf Aconite : transforme en loup-garou.
-4. Mutandis : belladone, cendre de bois, racine de mandragore, œuf.
+- En survie : pierre accordée, poudre de diamant, brindille d'Ent, cœur de démon (créatif seulement).
+- Volonté concentrée (il faut le Taglock), chaudron, marmite, étagère à poupées, bol sacrificiel, brasero, autel du loup.
+- Chapitres 5 à 12.

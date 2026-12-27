@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "sorcellerie:block/alder_slab"
+    },
+    "type=top": {
+      "model": "sorcellerie:block/alder_slab_top"
+    },
+    "type=double": {
+      "model": "sorcellerie:block/alder_planks"
+    }
+  }
+}

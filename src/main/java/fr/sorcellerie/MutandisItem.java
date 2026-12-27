@@ -43,6 +43,14 @@ public class MutandisItem extends Item {
             }
             return InteractionResult.SUCCESS;
         }
+        // Grass becomes a Grassper.
+        if (id.equals("minecraft:short_grass")) {
+            if (!level.isClientSide()) {
+                level.setBlock(pos, ModMachines.GRASSPER.get().defaultBlockState(), 3);
+                context.getItemInHand().consume(1, context.getPlayer());
+            }
+            return InteractionResult.SUCCESS;
+        }
         // Vines growing on wood become Spanish Moss.
         if (id.equals("minecraft:vine")) {
             BlockState vine = level.getBlockState(pos);
@@ -75,7 +83,7 @@ public class MutandisItem extends Item {
                 Block result;
                 if (vanillaSapling) {
                     List<Block> saplings = List.of(ModPlants.ROWAN_SAPLING.get(), ModPlants.ALDER_SAPLING.get(),
-                            ModPlants.HAWTHORN_SAPLING.get());
+                            ModPlants.HAWTHORN_SAPLING.get(), ModPlants.CRITTER_SNARE.get());
                     result = saplings.get(level.getRandom().nextInt(saplings.size()));
                 } else {
                     result = mutableMoss ? ModPlants.EMBER_MOSS.get() : ModPlants.GLINTWEED.get();

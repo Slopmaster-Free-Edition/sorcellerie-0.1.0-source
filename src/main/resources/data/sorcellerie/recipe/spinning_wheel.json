@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "PPP",
+    "SIS",
+    "S S"
+  ],
+  "key": {
+    "P": "sorcellerie:rowan_planks",
+    "S": "minecraft:stick",
+    "I": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "sorcellerie:spinning_wheel",
+    "count": 1
+  }
+}
