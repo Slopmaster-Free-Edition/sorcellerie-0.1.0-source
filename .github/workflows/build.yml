@@ -10,7 +10,14 @@ jobs:
           java-version: '25'
           distribution: 'temurin'
       - uses: gradle/actions/setup-gradle@v4
-      - run: bash ./gradlew build
+      - name: Compiler
+        run: |
+          set -o pipefail
+          bash ./gradlew build 2>&1 | tee build.log || {
+            msg=$(grep -E -A3 'error:|What went wrong' build.log | head -80 | sed 's/%/%25/g' | awk '{printf "%s%%0A",$0}')
+            echo "::error::$msg"
+            exit 1
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: sorcellerie-jar
