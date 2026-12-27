@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "sorcellerie:block/spanish_moss"
+    },
+    "facing=east": {
+      "model": "sorcellerie:block/spanish_moss",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "sorcellerie:block/spanish_moss",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sorcellerie:block/spanish_moss",
+      "y": 270
     }
   }
 }

@@ -13,8 +13,8 @@ import net.neoforged.neoforge.registries.DeferredItem;
 public final class ModPlants {
     public static final DeferredItem<Item> ROWAN_BERRIES = Sorcellerie.ITEMS.registerSimpleItem("rowan_berries");
 
-    public static final DeferredBlock<MossBlock> SPANISH_MOSS = Sorcellerie.BLOCKS.registerBlock("spanish_moss",
-            p -> new MossBlock(p, MossBlock.Type.SPANISH), p -> plant(p).lightLevel(state -> 0));
+    public static final DeferredBlock<SpanishMossBlock> SPANISH_MOSS = Sorcellerie.BLOCKS.registerBlock("spanish_moss",
+            SpanishMossBlock::new, p -> plant(p));
     public static final DeferredBlock<MossBlock> EMBER_MOSS = Sorcellerie.BLOCKS.registerBlock("ember_moss",
             p -> new MossBlock(p, MossBlock.Type.EMBER), p -> plant(p).lightLevel(state -> 0));
     public static final DeferredBlock<MossBlock> GLINTWEED = Sorcellerie.BLOCKS.registerBlock("glintweed",

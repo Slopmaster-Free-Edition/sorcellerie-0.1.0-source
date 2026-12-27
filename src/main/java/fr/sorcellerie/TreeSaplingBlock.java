@@ -98,16 +98,6 @@ public class TreeSaplingBlock extends Block {
                 }
             }
         }
-        // Some Spanish Moss under the new leaves.
-        for (int x = -2; x <= 2; x++) {
-            for (int z = -2; z <= 2; z++) {
-                BlockPos moss = pos.offset(x, height - 3, z);
-                if (level.getBlockState(moss).isAir() && level.getBlockState(moss.above()).is(leaves.get())
-                        && random.nextInt(8) == 0) {
-                    level.setBlock(moss, ModPlants.SPANISH_MOSS.get().defaultBlockState(), 3);
-                }
-            }
-        }
     }
 
     @Override

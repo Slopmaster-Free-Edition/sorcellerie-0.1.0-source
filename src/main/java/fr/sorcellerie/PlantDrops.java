@@ -10,6 +10,7 @@ import net.neoforged.neoforge.event.level.BlockDropsEvent;
 public final class PlantDrops {
     public static void onBlockDrops(BlockDropsEvent event) {
         if (!(event.getState().getBlock() instanceof MossBlock
+                || event.getState().getBlock() instanceof SpanishMossBlock
                 || event.getState().getBlock() instanceof TreeLeavesBlock)) {
             return;
         }

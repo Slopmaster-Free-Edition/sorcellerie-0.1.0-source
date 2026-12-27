@@ -21,9 +21,9 @@ import net.minecraft.world.level.storage.loot.LootParams;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-/** Spanish Moss (hanging), Ember Moss and Glintweed (ground). Harvested with shears. */
+/** Ember Moss and Glintweed (ground). Harvested with shears. */
 public class MossBlock extends Block {
-    public enum Type { SPANISH, EMBER, GLINT }
+    public enum Type { EMBER, GLINT }
 
     private final Type type;
 
@@ -34,7 +34,7 @@ public class MossBlock extends Block {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return type == Type.SPANISH ? Block.box(2, 2, 2, 14, 16, 14) : Block.box(1, 0, 1, 15, 3, 15);
+        return Block.box(1, 0, 1, 15, 3, 15);
     }
 
     @Override
@@ -43,17 +43,9 @@ public class MossBlock extends Block {
         String ground = id(level.getBlockState(below));
         boolean rock = ground.equals("minecraft:netherrack") || ground.equals("minecraft:stone");
         return switch (type) {
-            // On rock only so that it can be mutated into Ember Moss there.
-            case SPANISH -> underTree(level, pos) || rock;
             case EMBER -> rock;
             case GLINT -> level.getBlockState(below).isFaceSturdy(level, below, Direction.UP);
         };
-    }
-
-    private static boolean underTree(LevelReader level, BlockPos pos) {
-        String above = id(level.getBlockState(pos.above()));
-        return above.equals("minecraft:oak_leaves") || above.equals("sorcellerie:rowan_leaves")
-                || above.equals("sorcellerie:alder_leaves") || above.equals("sorcellerie:hawthorn_leaves");
     }
 
     @Override
@@ -78,8 +70,7 @@ public class MossBlock extends Block {
             return;
         }
         BlockPos target = pos.offset(random.nextInt(3) - 1, random.nextInt(3) - 1, random.nextInt(3) - 1);
-        if (level.getBlockState(target).isAir() && canSurvive(state, level, target)
-                && (type != Type.SPANISH || underTree(level, target))) {
+        if (level.getBlockState(target).isAir() && canSurvive(state, level, target)) {
             level.setBlock(target, defaultBlockState(), 3);
         }
     }

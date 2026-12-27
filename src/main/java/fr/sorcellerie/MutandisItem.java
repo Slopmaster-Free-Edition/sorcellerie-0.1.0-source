@@ -3,6 +3,7 @@ package fr.sorcellerie;
 import java.util.List;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.item.BoneMealItem;
@@ -10,6 +11,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 
 /** Acts like bone meal, but mutates wheat into one of the mod crops. */
 public class MutandisItem extends Item {
@@ -38,6 +42,26 @@ public class MutandisItem extends Item {
                 }
             }
             return InteractionResult.SUCCESS;
+        }
+        // Vines growing on wood become Spanish Moss.
+        if (id.equals("minecraft:vine")) {
+            BlockState vine = level.getBlockState(pos);
+            for (Direction side : new Direction[] {Direction.NORTH, Direction.SOUTH, Direction.EAST, Direction.WEST}) {
+                BooleanProperty attached = switch (side) {
+                    case NORTH -> BlockStateProperties.NORTH;
+                    case SOUTH -> BlockStateProperties.SOUTH;
+                    case EAST -> BlockStateProperties.EAST;
+                    default -> BlockStateProperties.WEST;
+                };
+                if (vine.getValue(attached) && SpanishMossBlock.isWood(level.getBlockState(pos.relative(side)))) {
+                    if (!level.isClientSide()) {
+                        level.setBlock(pos, ModPlants.SPANISH_MOSS.get().defaultBlockState()
+                                .setValue(SpanishMossBlock.FACING, side), 3);
+                        context.getItemInHand().consume(1, context.getPlayer());
+                    }
+                    return InteractionResult.SUCCESS;
+                }
+            }
         }
         BlockPos below = pos.below();
         String ground = BuiltInRegistries.BLOCK.getKey(level.getBlockState(below).getBlock()).toString();

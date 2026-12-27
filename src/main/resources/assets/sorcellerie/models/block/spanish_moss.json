@@ -1,6 +1,29 @@
 {
-  "parent": "minecraft:block/cross",
+  "parent": "minecraft:block/block",
   "textures": {
-    "cross": "minecraft:block/pale_hanging_moss"
-  }
+    "particle": "minecraft:block/pale_hanging_moss",
+    "t": "minecraft:block/pale_hanging_moss"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0.8
+      ],
+      "to": [
+        16,
+        16,
+        0.8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t"
+        },
+        "south": {
+          "texture": "#t"
+        }
+      }
+    }
+  ]
 }
