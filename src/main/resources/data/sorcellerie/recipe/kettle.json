@@ -2,11 +2,12 @@
   "type": "minecraft:crafting_shaped",
   "pattern": [
     "I I",
-    "I I",
+    "IMI",
     "III"
   ],
   "key": {
-    "I": "minecraft:iron_ingot"
+    "I": "minecraft:iron_ingot",
+    "M": "sorcellerie:mutandis"
   },
   "result": {
     "id": "sorcellerie:kettle",

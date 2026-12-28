@@ -64,7 +64,6 @@
   "block.sorcellerie.hawthorn_door": "Hawthorn Door",
   "block.sorcellerie.critter_snare": "Critter Snare",
   "entity.sorcellerie.mandrake": "Mandrake",
-  "item.sorcellerie.soft_clay": "Soft Clay",
   "item.sorcellerie.soft_clay_jar": "Soft Clay Jar",
   "item.sorcellerie.clay_jar": "Clay Jar",
   "item.sorcellerie.rowan_wood_ash": "Rowan Wood Ash",
@@ -93,7 +92,7 @@
   "item.sorcellerie.jar_of_focused_will": "Jar of Focused Will",
   "item.sorcellerie.jar_of_demon_blood": "Jar of Demon Blood",
   "item.sorcellerie.jar_of_refined_evil": "Jar of Refined Evil",
-  "block.sorcellerie.witches_oven": "Witches’ Oven",
+  "block.sorcellerie.witches_oven": "Witches\u2019 Oven",
   "block.sorcellerie.distillery": "Distillery",
   "block.sorcellerie.spinning_wheel": "Spinning Wheel",
   "block.sorcellerie.grassper": "Grassper",
@@ -103,7 +102,6 @@
   "message.sorcellerie.kettle.no_power": "The kettle has no altar power: everything turns to ash.",
   "message.sorcellerie.kettle.fizzle": "Wrong order: everything turns to ash.",
   "item.sorcellerie.quicklime": "Quicklime",
-  "item.sorcellerie.solar_deposit": "Solar Deposit",
   "item.sorcellerie.taglock_kit": "Taglock Kit",
   "item.sorcellerie.bound_taglock_kit": "Bound Taglock Kit",
   "item.sorcellerie.ritual_chalk": "Ritual Chalk",
@@ -118,5 +116,6 @@
   "message.sorcellerie.rite.circle": "The chalk circles do not match.",
   "message.sorcellerie.rite.power": "An altar with 3000 power is needed within 14 blocks.",
   "message.sorcellerie.rite.unknown": "No rite matches these items.",
-  "message.sorcellerie.rite.success": "The rite succeeds."
+  "message.sorcellerie.rite.success": "The rite succeeds.",
+  "message.sorcellerie.taglock.nobody": "Nobody has slept in this bed recently."
 }

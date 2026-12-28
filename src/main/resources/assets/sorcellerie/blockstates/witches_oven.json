@@ -1,7 +1,19 @@
 {
   "variants": {
-    "": {
+    "facing=north": {
       "model": "sorcellerie:block/witches_oven"
+    },
+    "facing=east": {
+      "model": "sorcellerie:block/witches_oven",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "sorcellerie:block/witches_oven",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "sorcellerie:block/witches_oven",
+      "y": 270
     }
   }
 }

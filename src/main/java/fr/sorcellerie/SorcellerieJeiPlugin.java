@@ -99,6 +99,8 @@ public class SorcellerieJeiPlugin implements IModPlugin {
             vanilla.add(stack("minecraft:" + wood + "_sapling", 1));
         }
         displays.add(new Display(List.of(vanilla, fuel), List.of(stack("sorcellerie:wood_ash", 1))));
+        displays.add(new Display(List.of(List.of(stack("minecraft:calcite", 1)), fuel),
+                List.of(stack("sorcellerie:quicklime", 1))));
         String[][] trees = {{"rowan", "foul_fume"}, {"alder", "whiff_of_magic"}, {"hawthorn", "odor_of_purity"}};
         for (String[] tree : trees) {
             displays.add(new Display(

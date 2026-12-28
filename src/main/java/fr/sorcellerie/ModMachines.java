@@ -71,8 +71,7 @@ public final class ModMachines {
         for (DeferredBlock<?> block : new DeferredBlock<?>[] {KETTLE, WITCHES_OVEN, DISTILLERY, SPINNING_WHEEL, GRASSPER, FUME_FUNNEL, FILTERED_FUME_FUNNEL}) {
             Sorcellerie.TAB_ITEMS.add(Sorcellerie.ITEMS.registerSimpleBlockItem(block.getId().getPath(), block));
         }
-        for (String name : new String[] {"soft_clay",
-                "soft_clay_jar",
+        for (String name : new String[] {"soft_clay_jar",
                 "clay_jar",
                 "rowan_wood_ash",
                 "alder_wood_ash",

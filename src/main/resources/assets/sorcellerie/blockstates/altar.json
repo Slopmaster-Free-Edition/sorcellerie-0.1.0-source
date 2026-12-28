@@ -1,55 +1,764 @@
 {
-  "variants": {
-    "carpet=0": {
-      "model": "sorcellerie:block/altar"
+  "multipart": [
+    {
+      "when": {
+        "carpet": "0"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar"
+      }
     },
-    "carpet=1": {
-      "model": "sorcellerie:block/altar_white"
+    {
+      "when": {
+        "carpet": "1"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_white"
+      }
     },
-    "carpet=2": {
-      "model": "sorcellerie:block/altar_orange"
+    {
+      "when": {
+        "carpet": "1",
+        "north": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_white"
+      }
     },
-    "carpet=3": {
-      "model": "sorcellerie:block/altar_magenta"
+    {
+      "when": {
+        "carpet": "1",
+        "east": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_white",
+        "y": 90
+      }
     },
-    "carpet=4": {
-      "model": "sorcellerie:block/altar_light_blue"
+    {
+      "when": {
+        "carpet": "1",
+        "south": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_white",
+        "y": 180
+      }
     },
-    "carpet=5": {
-      "model": "sorcellerie:block/altar_yellow"
+    {
+      "when": {
+        "carpet": "1",
+        "west": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_white",
+        "y": 270
+      }
     },
-    "carpet=6": {
-      "model": "sorcellerie:block/altar_lime"
+    {
+      "when": {
+        "carpet": "2"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_orange"
+      }
     },
-    "carpet=7": {
-      "model": "sorcellerie:block/altar_pink"
+    {
+      "when": {
+        "carpet": "2",
+        "north": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_orange"
+      }
     },
-    "carpet=8": {
-      "model": "sorcellerie:block/altar_gray"
+    {
+      "when": {
+        "carpet": "2",
+        "east": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_orange",
+        "y": 90
+      }
     },
-    "carpet=9": {
-      "model": "sorcellerie:block/altar_light_gray"
+    {
+      "when": {
+        "carpet": "2",
+        "south": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_orange",
+        "y": 180
+      }
     },
-    "carpet=10": {
-      "model": "sorcellerie:block/altar_cyan"
+    {
+      "when": {
+        "carpet": "2",
+        "west": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_orange",
+        "y": 270
+      }
     },
-    "carpet=11": {
-      "model": "sorcellerie:block/altar_purple"
+    {
+      "when": {
+        "carpet": "3"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_magenta"
+      }
     },
-    "carpet=12": {
-      "model": "sorcellerie:block/altar_blue"
+    {
+      "when": {
+        "carpet": "3",
+        "north": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_magenta"
+      }
     },
-    "carpet=13": {
-      "model": "sorcellerie:block/altar_brown"
+    {
+      "when": {
+        "carpet": "3",
+        "east": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_magenta",
+        "y": 90
+      }
     },
-    "carpet=14": {
-      "model": "sorcellerie:block/altar_green"
+    {
+      "when": {
+        "carpet": "3",
+        "south": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_magenta",
+        "y": 180
+      }
     },
-    "carpet=15": {
-      "model": "sorcellerie:block/altar_red"
+    {
+      "when": {
+        "carpet": "3",
+        "west": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_magenta",
+        "y": 270
+      }
     },
-    "carpet=16": {
-      "model": "sorcellerie:block/altar_black"
+    {
+      "when": {
+        "carpet": "4"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_light_blue"
+      }
+    },
+    {
+      "when": {
+        "carpet": "4",
+        "north": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_light_blue"
+      }
+    },
+    {
+      "when": {
+        "carpet": "4",
+        "east": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_light_blue",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "carpet": "4",
+        "south": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_light_blue",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "carpet": "4",
+        "west": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_light_blue",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "carpet": "5"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_yellow"
+      }
+    },
+    {
+      "when": {
+        "carpet": "5",
+        "north": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_yellow"
+      }
+    },
+    {
+      "when": {
+        "carpet": "5",
+        "east": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_yellow",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "carpet": "5",
+        "south": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_yellow",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "carpet": "5",
+        "west": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_yellow",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "carpet": "6"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_lime"
+      }
+    },
+    {
+      "when": {
+        "carpet": "6",
+        "north": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_lime"
+      }
+    },
+    {
+      "when": {
+        "carpet": "6",
+        "east": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_lime",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "carpet": "6",
+        "south": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_lime",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "carpet": "6",
+        "west": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_lime",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "carpet": "7"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_pink"
+      }
+    },
+    {
+      "when": {
+        "carpet": "7",
+        "north": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_pink"
+      }
+    },
+    {
+      "when": {
+        "carpet": "7",
+        "east": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_pink",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "carpet": "7",
+        "south": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_pink",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "carpet": "7",
+        "west": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_pink",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "carpet": "8"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_gray"
+      }
+    },
+    {
+      "when": {
+        "carpet": "8",
+        "north": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_gray"
+      }
+    },
+    {
+      "when": {
+        "carpet": "8",
+        "east": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_gray",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "carpet": "8",
+        "south": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_gray",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "carpet": "8",
+        "west": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_gray",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "carpet": "9"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_light_gray"
+      }
+    },
+    {
+      "when": {
+        "carpet": "9",
+        "north": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_light_gray"
+      }
+    },
+    {
+      "when": {
+        "carpet": "9",
+        "east": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_light_gray",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "carpet": "9",
+        "south": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_light_gray",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "carpet": "9",
+        "west": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_light_gray",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "carpet": "10"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_cyan"
+      }
+    },
+    {
+      "when": {
+        "carpet": "10",
+        "north": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_cyan"
+      }
+    },
+    {
+      "when": {
+        "carpet": "10",
+        "east": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_cyan",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "carpet": "10",
+        "south": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_cyan",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "carpet": "10",
+        "west": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_cyan",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "carpet": "11"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_purple"
+      }
+    },
+    {
+      "when": {
+        "carpet": "11",
+        "north": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_purple"
+      }
+    },
+    {
+      "when": {
+        "carpet": "11",
+        "east": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_purple",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "carpet": "11",
+        "south": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_purple",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "carpet": "11",
+        "west": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_purple",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "carpet": "12"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_blue"
+      }
+    },
+    {
+      "when": {
+        "carpet": "12",
+        "north": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_blue"
+      }
+    },
+    {
+      "when": {
+        "carpet": "12",
+        "east": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_blue",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "carpet": "12",
+        "south": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_blue",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "carpet": "12",
+        "west": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_blue",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "carpet": "13"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_brown"
+      }
+    },
+    {
+      "when": {
+        "carpet": "13",
+        "north": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_brown"
+      }
+    },
+    {
+      "when": {
+        "carpet": "13",
+        "east": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_brown",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "carpet": "13",
+        "south": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_brown",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "carpet": "13",
+        "west": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_brown",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "carpet": "14"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_green"
+      }
+    },
+    {
+      "when": {
+        "carpet": "14",
+        "north": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_green"
+      }
+    },
+    {
+      "when": {
+        "carpet": "14",
+        "east": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_green",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "carpet": "14",
+        "south": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_green",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "carpet": "14",
+        "west": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_green",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "carpet": "15"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_red"
+      }
+    },
+    {
+      "when": {
+        "carpet": "15",
+        "north": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_red"
+      }
+    },
+    {
+      "when": {
+        "carpet": "15",
+        "east": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_red",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "carpet": "15",
+        "south": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_red",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "carpet": "15",
+        "west": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_red",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "carpet": "16"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_black"
+      }
+    },
+    {
+      "when": {
+        "carpet": "16",
+        "north": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_black"
+      }
+    },
+    {
+      "when": {
+        "carpet": "16",
+        "east": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_black",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "carpet": "16",
+        "south": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_black",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "carpet": "16",
+        "west": "false"
+      },
+      "apply": {
+        "model": "sorcellerie:block/altar_trim_black",
+        "y": 270
+      }
     }
-  }
+  ]
 }

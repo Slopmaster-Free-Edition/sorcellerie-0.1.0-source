@@ -27,12 +27,11 @@ public final class ModRituals {
             Sorcellerie.ITEMS.registerItem("taglock_kit", TaglockItem::new);
     public static final DeferredItem<Item> BOUND_TAGLOCK_KIT = Sorcellerie.ITEMS.registerSimpleItem("bound_taglock_kit");
     public static final DeferredItem<Item> QUICKLIME = Sorcellerie.ITEMS.registerSimpleItem("quicklime");
-    public static final DeferredItem<Item> SOLAR_DEPOSIT = Sorcellerie.ITEMS.registerSimpleItem("solar_deposit");
 
     /** Must be called from the mod constructor. */
     static void init() {
         for (DeferredItem<?> item : new DeferredItem<?>[] {RITUAL_CHALK, OTHERWORLD_CHALK, NETHER_CHALK, INFERNAL_CHALK,
-                TAGLOCK_KIT, BOUND_TAGLOCK_KIT, QUICKLIME, SOLAR_DEPOSIT}) {
+                TAGLOCK_KIT, BOUND_TAGLOCK_KIT, QUICKLIME}) {
             Sorcellerie.TAB_ITEMS.add(item);
         }
     }

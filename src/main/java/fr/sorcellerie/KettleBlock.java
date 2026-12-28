@@ -40,8 +40,8 @@ public class KettleBlock extends Block implements EntityBlock {
     /** Hollow, so thrown items fall inside. */
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return Shapes.or(Block.box(2, 0, 2, 14, 3, 14), Block.box(2, 3, 2, 4, 12, 14),
-                Block.box(12, 3, 2, 14, 12, 14), Block.box(4, 3, 2, 12, 12, 4), Block.box(4, 3, 12, 12, 12, 14));
+        return Shapes.or(Block.box(1, 0, 1, 15, 4, 15), Block.box(1, 4, 1, 3, 14, 15),
+                Block.box(13, 4, 1, 15, 14, 15), Block.box(3, 4, 1, 13, 14, 3), Block.box(3, 4, 13, 13, 14, 15));
     }
 
     @Override

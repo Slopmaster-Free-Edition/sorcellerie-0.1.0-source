@@ -13,6 +13,11 @@ import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -29,14 +34,38 @@ public class AltarBlock extends Block {
             "white", "orange", "magenta", "light_blue", "yellow", "lime", "pink", "gray",
             "light_gray", "cyan", "purple", "blue", "brown", "green", "red", "black");
 
+    /** True when the carpet continues on that side. */
+    public static final BooleanProperty NORTH = BlockStateProperties.NORTH;
+    public static final BooleanProperty SOUTH = BlockStateProperties.SOUTH;
+    public static final BooleanProperty EAST = BlockStateProperties.EAST;
+    public static final BooleanProperty WEST = BlockStateProperties.WEST;
+
     public AltarBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(CARPET, 0));
+        registerDefaultState(stateDefinition.any().setValue(CARPET, 0).setValue(NORTH, false)
+                .setValue(SOUTH, false).setValue(EAST, false).setValue(WEST, false));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
-        builder.add(CARPET);
+        builder.add(CARPET, NORTH, SOUTH, EAST, WEST);
+    }
+
+    private BlockState connect(BlockState state, LevelReader level, BlockPos pos) {
+        return state.setValue(NORTH, carpeted(level.getBlockState(pos.north())))
+                .setValue(SOUTH, carpeted(level.getBlockState(pos.south())))
+                .setValue(EAST, carpeted(level.getBlockState(pos.east())))
+                .setValue(WEST, carpeted(level.getBlockState(pos.west())));
+    }
+
+    private boolean carpeted(BlockState state) {
+        return state.is(this) && state.getValue(CARPET) != 0;
+    }
+
+    @Override
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos,
+            Direction direction, BlockPos neighbourPos, BlockState neighbourState, RandomSource random) {
+        return connect(state, level, pos);
     }
 
     /** Right-click on the top face with a carpet dresses one altar block. */
@@ -52,7 +81,7 @@ public class AltarBlock extends Block {
             return InteractionResult.SUCCESS;
         }
         if (!level.isClientSide()) {
-            level.setBlock(pos, state.setValue(CARPET, carpet), 3);
+            level.setBlock(pos, connect(state.setValue(CARPET, carpet), level, pos), 3);
             stack.consume(1, player);
         }
         return InteractionResult.SUCCESS;

@@ -38,7 +38,7 @@ public class MachineScreen extends AbstractContainerScreen<MachineMenu> {
             }
             case DISTILLERY -> {
                 if (progress > 0) {
-                    part(graphics, 68, 17, 176, 31, progress * 37 / duration, 31);
+                    part(graphics, 86, 17, 176, 31, progress * 37 / duration, 31);
                     int bubbles = progress % 27 + 1;
                     part(graphics, 34, 49 - bubbles, 186, 28 - bubbles, 10, bubbles);
                 }

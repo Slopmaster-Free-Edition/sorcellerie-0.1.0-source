@@ -14,7 +14,7 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 
-/** Draws a glyph on top of a block. Sneak to draw the heart glyph. */
+/** Draws a glyph on top of a block. Only the gold chalk draws the heart (centre) glyph. */
 public class ChalkItem extends Item {
     private final Supplier<GlyphBlock> glyph;
     private final boolean stoneOrDirtOnly;
@@ -35,7 +35,7 @@ public class ChalkItem extends Item {
             return InteractionResult.PASS;
         }
         BlockState state = glyph.get().defaultBlockState()
-                .setValue(GlyphBlock.HEART, player != null && player.isShiftKeyDown());
+                .setValue(GlyphBlock.HEART, glyph.get() == ModRituals.GOLD_GLYPH.get());
         if (!state.canSurvive(level, pos) || stoneOrDirtOnly && !isStoneOrDirt(level.getBlockState(ground))) {
             return InteractionResult.PASS;
         }

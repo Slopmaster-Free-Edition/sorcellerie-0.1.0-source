@@ -59,7 +59,7 @@ public class GlyphBlock extends Block {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos,
             Player player, BlockHitResult hit) {
-        if (!state.getValue(HEART) || !player.getMainHandItem().isEmpty()) {
+        if (!state.getValue(HEART) || !state.is(ModRituals.GOLD_GLYPH.get()) || !player.getMainHandItem().isEmpty()) {
             return InteractionResult.PASS;
         }
         if (level instanceof ServerLevel server && player instanceof ServerPlayer serverPlayer) {

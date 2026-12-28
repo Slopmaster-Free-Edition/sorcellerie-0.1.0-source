@@ -12,26 +12,25 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 
 /** Section 5: circle detection and rites. */
 final class Rites {
     static void start(ServerLevel level, BlockPos heart, ServerPlayer player) {
-        boolean smallWhite = circle(level, heart, 3, ModRituals.WHITE_GLYPH.get());
-        boolean mediumRed = circle(level, heart, 5, ModRituals.RED_GLYPH.get());
+        boolean smallWhite = circle(level, heart, 1, ModRituals.WHITE_GLYPH.get());
+        boolean mediumRed = circle(level, heart, 2, ModRituals.RED_GLYPH.get());
         // Ingredients are the items lying inside the circle.
         List<ItemEntity> items = level.getEntitiesOfClass(ItemEntity.class, new AABB(heart).inflate(5, 1, 5));
 
-        ItemEntity solar = find(items, "sorcellerie:solar_deposit");
+        ItemEntity whiff = find(items, "sorcellerie:jar_of_whiff_of_magic");
         ItemEntity luck = find(items, "sorcellerie:jar_of_drop_of_luck");
-        if (solar != null && luck != null) {
+        if (whiff != null && luck != null) {
             if (!smallWhite || !mediumRed) {
                 tell(player, "message.sorcellerie.rite.circle");
             } else if (altarPower(level, heart) < 3000) {
                 tell(player, "message.sorcellerie.rite.power");
             } else {
-                take(solar);
+                take(whiff);
                 take(luck);
                 level.getServer().getCommands().performPrefixedCommand(
                         level.getServer().createCommandSourceStack().withSuppressedOutput(), "time set night");
@@ -59,20 +58,28 @@ final class Rites {
         tell(player, "message.sorcellerie.rite.unknown");
     }
 
-    /** 12, 20 or 28 glyphs: a row of (2 * radius + 1 - 4) glyphs on each side. */
-    private static boolean circle(ServerLevel level, BlockPos heart, int radius, Block glyph) {
-        int half = radius == 3 ? 1 : radius == 5 ? 2 : 3;
+    /**
+     * Shapes: small = rows of 3 at distance 2; medium = rows of 5 at distance 4 plus corners;
+     * large = rows of 7 at distance 6 plus double corners.
+     */
+    private static boolean circle(ServerLevel level, BlockPos heart, int size, Block glyph) {
+        int distance = size * 2;
+        int half = size;
         List<BlockPos> positions = new ArrayList<>();
         for (int i = -half; i <= half; i++) {
-            positions.add(heart.offset(i, 0, -radius));
-            positions.add(heart.offset(i, 0, radius));
-            positions.add(heart.offset(-radius, 0, i));
-            positions.add(heart.offset(radius, 0, i));
+            positions.add(heart.offset(i, 0, -distance));
+            positions.add(heart.offset(i, 0, distance));
+            positions.add(heart.offset(-distance, 0, i));
+            positions.add(heart.offset(distance, 0, i));
         }
-        return positions.stream().allMatch(pos -> {
-            BlockState state = level.getBlockState(pos);
-            return state.is(glyph) && !state.getValue(GlyphBlock.HEART);
-        });
+        int[][] corners = size == 1 ? new int[0][] : size == 2 ? new int[][] {{3, 3}} : new int[][] {{4, 5}, {5, 4}};
+        for (int[] corner : corners) {
+            positions.add(heart.offset(corner[0], 0, corner[1]));
+            positions.add(heart.offset(-corner[0], 0, corner[1]));
+            positions.add(heart.offset(corner[0], 0, -corner[1]));
+            positions.add(heart.offset(-corner[0], 0, -corner[1]));
+        }
+        return positions.stream().allMatch(pos -> level.getBlockState(pos).is(glyph));
     }
 
     /** Power of the first complete altar within 14 blocks, or 0. */

@@ -74,7 +74,7 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
     static boolean accepts(MachineBlock.Kind kind, int slot, ItemStack stack) {
         if (kind == MachineBlock.Kind.OVEN) {
             if (slot == 0) {
-                return stack.is(ItemTags.LOGS) || stack.is(ItemTags.SAPLINGS);
+                return stack.is(ItemTags.LOGS) || stack.is(ItemTags.SAPLINGS) || id(stack).equals("minecraft:calcite");
             }
             if (slot == 18) {
                 return stack.has(DataComponents.COOKING_FUEL);
@@ -163,7 +163,11 @@ public class MachineBlockEntity extends BaseContainerBlockEntity {
             }
         }
         String ash = "sorcellerie:" + (tree == null ? "wood_ash" : tree + "_wood_ash");
-        if (!(input.is(ItemTags.LOGS) || input.is(ItemTags.SAPLINGS)) || !fits(13, ash)) {
+        boolean calcite = id(input).equals("minecraft:calcite");
+        if (calcite) {
+            ash = "sorcellerie:quicklime";
+        }
+        if (!(calcite || input.is(ItemTags.LOGS) || input.is(ItemTags.SAPLINGS)) || !fits(13, ash)) {
             progress = 0;
             return;
         }

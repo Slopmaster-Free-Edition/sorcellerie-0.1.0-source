@@ -31,11 +31,12 @@ public class KettleBlockEntity extends BlockEntity {
                     "minecraft:quartz", "minecraft:stone"), "sorcellerie:attuned_stone", 1),
             new Recipe(List.of("minecraft:gold_ingot", "minecraft:gold_ingot", "minecraft:gold_ingot"),
                     "sorcellerie:chalice", 1),
+            new Recipe(List.of("sorcellerie:mandrake_root", "minecraft:gold_ingot"), "sorcellerie:jar_of_drop_of_luck", 1),
             new Recipe(List.of("sorcellerie:ritual_chalk", "sorcellerie:jar_of_spirit_of_otherworld",
                     "sorcellerie:mandrake_root"), "sorcellerie:otherworld_chalk", 1),
             new Recipe(List.of("sorcellerie:ritual_chalk", "minecraft:nether_wart", "sorcellerie:jar_of_tear_of_the_goddess",
                     "minecraft:blaze_powder"), "sorcellerie:nether_chalk", 1),
-            new Recipe(List.of("sorcellerie:nether_chalk", "sorcellerie:demon_heart", "sorcellerie:jar_of_focused_will",
+            new Recipe(List.of("sorcellerie:nether_chalk", "sorcellerie:jar_of_focused_will",
                     "minecraft:gold_ingot"), "sorcellerie:infernal_chalk", 1));
 
     private String thrown = "";

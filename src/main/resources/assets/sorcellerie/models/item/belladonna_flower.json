@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "sorcellerie:block/belladonna_flower"
+    "layer0": "sorcellerie:item/belladonna_flower"
   }
 }

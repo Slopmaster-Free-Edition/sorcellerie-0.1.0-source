@@ -35,12 +35,12 @@ public class MachineMenu extends AbstractContainerMenu {
             case DISTILLERY -> {
                 input(1, 48, 16);
                 input(2, 48, 34);
-                input(3, 16, 24);
+                input(3, 66, 24);
                 input(18, 48, 54);
-                output(7, 110, 16);
-                output(8, 128, 16);
-                output(16, 110, 34);
-                output(17, 128, 34);
+                output(7, 128, 16);
+                output(8, 146, 16);
+                output(16, 128, 34);
+                output(17, 146, 34);
             }
             default -> {
                 input(1, 56, 20);
